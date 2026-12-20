@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnderLink — 共享末影箱</title>
+<meta name="description" content="把末影箱变成一个 27 格的共享仓库：频道内所有人看到同一批东西，加人靠邀请，逐格禁取，成员权限备份收进总控制台。Forge 与 Fabric 双端，1.12.2 至 26.3 共 15 个构建。">
+<style>
+  :root{
+    --bg:#07040e;
+    --bg-2:#100722;
+    --ink:#ece7f7;
+    --ink-dim:#a99cc4;
+    --line:rgba(168,85,247,.16);
+    --violet:#a855f7;
+    --violet-deep:#7c3aed;
+    --cyan:#22d3ee;
+    --card:rgba(255,255,255,.035);
+    --radius:16px;
+    --wrap:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 620px at 12% -8%, rgba(124,58,237,.26), transparent 62%),
+      radial-gradient(900px 520px at 92% 4%, rgba(34,211,238,.11), transparent 58%),
+      linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 46%,var(--bg) 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+
+  /* ---------- 吸顶导航 ---------- */
+  .nav{
+    position:sticky;top:0;z-index:40;
+    backdrop-filter:blur(14px);
+    background:rgba(7,4,14,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--wrap);margin:0 auto;padding:12px 22px;
+    display:flex;align-items:center;gap:18px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+  .cube{
+    width:22px;height:22px;flex:0 0 22px;border-radius:5px;
+    background:linear-gradient(140deg,var(--violet),#4c1d95 70%);
+    box-shadow:0 0 18px rgba(168,85,247,.55),inset 0 0 0 1px rgba(255,255,255,.22);
+  }
+  .nav-links{display:flex;gap:6px;margin-left:auto;font-size:14px}
+  .nav-links a{
+    padding:7px 12px;border-radius:9px;color:var(--ink-dim);
+    transition:color .18s,background .18s;
+  }
+  .nav-links a:hover{color:var(--ink);background:rgba(168,85,247,.14)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:78px 0 54px;position:relative;overflow:hidden}
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(168,85,247,.055) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(168,85,247,.055) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(70% 60% at 50% 30%,#000 0%,transparent 78%);
+    -webkit-mask-image:radial-gradient(70% 60% at 50% 30%,#000 0%,transparent 78%);
+  }
+  .hero-inner{position:relative;z-index:1;text-align:center}
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:5px 13px;border-radius:999px;font-size:12.5px;letter-spacing:.06em;
+    color:#c4b5fd;background:rgba(124,58,237,.16);border:1px solid rgba(168,85,247,.3);
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+  h1{
+    font-size:clamp(34px,5.4vw,58px);line-height:1.12;margin:20px 0 0;
+    letter-spacing:-.02em;font-weight:800;
+  }
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg,#c084fc,#a855f7 42%,#22d3ee);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{
+    max-width:660px;margin:18px auto 0;color:var(--ink-dim);
+    font-size:clamp(14.5px,1.6vw,17px);
+  }
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;border-radius:11px;font-size:14.5px;font-weight:600;
+    transition:transform .18s,box-shadow .18s,background .18s,border-color .18s;
+    border:1px solid transparent;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--violet),var(--violet-deep));
+    box-shadow:0 10px 26px -10px rgba(168,85,247,.8);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 32px -12px rgba(168,85,247,.92)}
+  .btn-ghost{border-color:var(--line);background:rgba(255,255,255,.03);color:var(--ink)}
+  .btn-ghost:hover{border-color:rgba(168,85,247,.42);background:rgba(168,85,247,.1);transform:translateY(-2px)}
+  .stats{
+    display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+    margin-top:44px;font-size:13px;color:var(--ink-dim);
+  }
+  .stats > span{
+    padding:6px 14px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(255,255,255,.025);
+  }
+  .stats b{color:var(--ink);font-weight:700}
+
+  /* ---------- 通用区块 ---------- */
+  section{padding:56px 0}
+  .sec-head{margin-bottom:26px}
+  .sec-head h2{
+    font-size:clamp(22px,3vw,29px);margin:0 0 8px;letter-spacing:-.01em;font-weight:750;
+  }
+  .sec-head p{margin:0;color:var(--ink-dim);font-size:14.5px}
+
+  /* ---------- 特性 ---------- */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:14px}
+  .feat{
+    padding:20px 20px 22px;border-radius:var(--radius);
+    background:var(--card);border:1px solid var(--line);
+    transition:border-color .2s,transform .2s,background .2s;
+  }
+  .feat:hover{border-color:rgba(168,85,247,.4);background:rgba(168,85,247,.06);transform:translateY(-3px)}
+  .feat h3{margin:0 0 7px;font-size:15.5px;font-weight:700;display:flex;align-items:center;gap:9px}
+  .ico{
+    width:26px;height:26px;flex:0 0 26px;border-radius:7px;display:grid;place-items:center;
+    font-size:13px;background:rgba(124,58,237,.2);border:1px solid rgba(168,85,247,.28);color:#d8b4fe;
+  }
+  .feat p{margin:0;font-size:13.8px;color:var(--ink-dim)}
+
+  /* ---------- 下载 ---------- */
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-dim);margin-bottom:18px}
+  .legend > span{display:inline-flex;align-items:center;gap:6px}
+  .build-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(318px,1fr));gap:14px}
+  .group{
+    border-radius:var(--radius);border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(124,58,237,.09),rgba(255,255,255,.02));
+    overflow:hidden;
+  }
+  .group-head{
+    display:flex;align-items:baseline;gap:10px;padding:14px 18px 12px;
+    border-bottom:1px solid var(--line);
+  }
+  .group-head .ver{font-size:19px;font-weight:800;letter-spacing:-.01em}
+  .group-head .meta{font-size:12px;color:var(--ink-dim);margin-left:auto}
+  .rows{display:flex;flex-direction:column}
+  .row{
+    display:flex;align-items:center;gap:10px;padding:11px 18px;
+    border-bottom:1px solid rgba(168,85,247,.08);
+  }
+  .row:last-child{border-bottom:none}
+  .loader{
+    font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;letter-spacing:.03em;
+    border:1px solid transparent;
+  }
+  .loader.forge{color:#ffb37a;background:rgba(255,140,50,.13);border-color:rgba(255,140,50,.28)}
+  .loader.fabric{color:#8ff0dc;background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.26)}
+  .row .note{font-size:11.5px;color:var(--ink-dim)}
+  .row .java{font-size:11px;color:#8b7fab;margin-left:auto;white-space:nowrap}
+  .dl{
+    display:inline-flex;align-items:center;gap:6px;margin-left:12px;
+    padding:6px 12px;border-radius:8px;font-size:12.5px;font-weight:600;
+    background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.3);color:#e9d5ff;
+    transition:background .18s,border-color .18s,transform .18s;white-space:nowrap;
+  }
+  .dl:hover{background:rgba(168,85,247,.3);border-color:rgba(168,85,247,.6);transform:translateX(2px)}
+  .fapi{
+    margin-top:16px;padding:13px 17px;border-radius:12px;font-size:13px;color:var(--ink-dim);
+    background:rgba(34,211,238,.055);border:1px solid rgba(34,211,238,.18);
+  }
+  .fapi b{color:#a5f3fc;font-weight:650}
+
+  /* ---------- 上手 ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;counter-reset:s}
+  .step{
+    position:relative;padding:20px 20px 22px 22px;border-radius:var(--radius);
+    background:var(--card);border:1px solid var(--line);
+  }
+  .step::before{
+    counter-increment:s;content:counter(s);
+    position:absolute;top:-11px;left:18px;
+    width:23px;height:23px;border-radius:50%;display:grid;place-items:center;
+    font-size:12px;font-weight:800;color:#0a0612;
+    background:linear-gradient(135deg,#c084fc,var(--cyan));
+  }
+  .step h3{margin:2px 0 7px;font-size:15px;font-weight:700}
+  .step p{margin:0;font-size:13.6px;color:var(--ink-dim)}
+  code{
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px;
+    padding:1.5px 6px;border-radius:5px;background:rgba(168,85,247,.14);color:#e9d5ff;
+  }
+
+  /* ---------- 页脚 ---------- */
+  footer{
+    margin-top:26px;padding:30px 0 44px;border-top:1px solid var(--line);
+    font-size:13px;color:#8b7fab;
+  }
+  .foot{
+    max-width:var(--wrap);margin:0 auto;padding:0 22px;
+    display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  }
+  .foot a{color:#c4b5fd;border-bottom:1px solid rgba(196,181,253,.3)}
+  .foot a:hover{border-color:currentColor}
+
+  /* ---------- 入场动画 ---------- */
+  [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.22,.68,.35,1),transform .6s cubic-bezier(.22,.68,.35,1)}
+  [data-reveal].in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    [data-reveal]{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+  @media (max-width:640px){
+    .nav-links{display:none}
+    .hero{padding:56px 0 40px}
+    section{padding:44px 0}
+    .row{flex-wrap:wrap}
+    .row .java{margin-left:0}
+    .dl{margin-left:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="cube" aria-hidden="true"></span>
+      <span>EnderLink</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#download">下载</a>
+      <a href="#start">上手</a>
+      <a href="https://github.com/qqq931/Enderlink" target="_blank" rel="noopener">源码</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== 首屏 ===== -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="tag"><span class="dot"></span><span>MIT 开源 · Forge / Fabric 双端 · 15 个构建</span></div>
+      <h1>把末影箱，改成<em>共享仓库</em></h1>
+      <p class="lede">
+        27 格，频道内所有人看到的是同一批东西。加人靠邀请，对方在聊天栏点一下就能进来；
+        对谁不放心，逐格禁取——看得见、拿不走。原版末影箱的存货能一键搬进来，每次改动留快照，误删可整体回滚。
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" id="latest" href="#download">下载最新版</a>
+        <a class="btn btn-ghost" href="https://github.com/qqq931/Enderlink" target="_blank" rel="noopener">查看源码</a>
+      </div>
+      <div class="stats">
+        <span><b>15</b> 个构建</span>
+        <span><b>1.12.2</b> — <b>26.3</b></span>
+        <span><b>10</b> 种语言</span>
+        <span><b>27</b> 格全共享</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 功能 ===== -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>它解决的是什么问题</h2>
+        <p>原版末影箱是每个人自己的抽屉。这个模组把它换成一把共享钥匙。</p>
+      </div>
+      <div class="features">
+        <article class="feat" data-reveal>
+          <h3><span class="ico">1</span><span>27 格全共享</span></h3>
+          <p>频道内所有人共用一个箱子，放进去立刻对其他人可见，不必来回扔物品。</p>
+        </article>
+        <article class="feat" data-reveal>
+          <h3><span class="ico">2</span><span>邀请制加入</span></h3>
+          <p>发起邀请后，对方在聊天栏点「接受」即可加入，也可用指令接受或拒绝。</p>
+        </article>
+        <article class="feat" data-reveal>
+          <h3><span class="ico">3</span><span>逐人逐格禁取</span></h3>
+          <p>对某个成员锁定某一格，他看得到但拿不走，界面红框提示，不影响其他人。</p>
+        </article>
+        <article class="feat" data-reveal>
+          <h3><span class="ico">4</span><span>总控制台</span></h3>
+          <p>成员、权限、备份集中在一个界面管理，不必记指令。</p>
+        </article>
+        <article class="feat" data-reveal>
+          <h3><span class="ico">5</span><span>一键导入原版末影箱</span></h3>
+          <p>原版箱里的存货整体搬进来，不用一件件手动搬。</p>
+        </article>
+        <article class="feat" data-reveal>
+          <h3><span class="ico">6</span><span>备份与还原</span></h3>
+          <p>改动前后留快照，误操作可整体回滚；还原带防刷校验，堵住靠反复回滚复制物品的路子。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 下载 ===== -->
+  <section id="download">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>下载</h2>
+        <p>选你玩的 Minecraft 版本。Fabric 版本还需要另装对应版本的 Fabric API。</p>
+      </div>
+      <div class="legend" data-reveal>
+        <span><span class="loader forge">Forge</span> 需要 Forge</span>
+        <span><span class="loader fabric">Fabric</span> 需要 Fabric Loader</span>
+        <span>Java 版本写在右侧，用来判断你的启动器该选哪个 JDK</span>
+      </div>
+      <div class="build-groups" id="groups"></div>
+      <div class="fapi" data-reveal>
+        <b>Fabric API 版本对照</b>：1.16.5 → <code>0.42.0+1.16</code>，1.18.2 → <code>0.77.0+1.18.2</code>，
+        1.20.1 → <code>0.92.6+1.20.1</code>，1.21.1 → <code>0.115.6+1.21.1</code>，1.21.11 → <code>0.141.7+1.21.11</code>，
+        26.1 → <code>0.155.5+26.1.2</code>，26.3 → <code>0.165.2+26.3</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 上手 ===== -->
+  <section id="start">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>三步装上去</h2>
+        <p>单人存档和服务器是同一套流程。</p>
+      </div>
+      <div class="steps">
+        <article class="step" data-reveal>
+          <h3>装加载器</h3>
+          <p>Forge 版装对应 Forge，Fabric 版装 Fabric Loader；Fabric 还要把 Fabric API 丢进 <code>mods/</code>。</p>
+        </article>
+        <article class="step" data-reveal>
+          <h3>丢 jar 进 mods</h3>
+          <p>把下好的 jar 放进 <code>mods/</code>。服务器端和客户端都要装，版本必须一致。</p>
+        </article>
+        <article class="step" data-reveal>
+          <h3>按 R 开箱</h3>
+          <p>进游戏后默认按 <code>R</code> 打开共享箱，键位可在「控制」里改。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <span>EnderLink · MIT License © 2026 AL</span>
+    <span>源码与问题反馈：<a href="https://github.com/qqq931/Enderlink" target="_blank" rel="noopener">github.com/qqq931/Enderlink</a></span>
+  </div>
+</footer>
+
+<script>
+/* ===== 构建数据 ===== */
+const RAW = 'https://raw.githubusercontent.com/qqq931/Enderlink/main/MOD/';
+
+const builds = [
+  { mc:'26.3',     java:'25', loader:'Fabric', file:'enderlink-26.3-fabric-1.0.0.jar',  note:'最新' },
+  { mc:'26.1.2',   java:'25', loader:'Forge',  file:'enderlink-26.1.2-forge-1.0.0.jar',   note:'当前维护' },
+  { mc:'26.1',     java:'25', loader:'Fabric', file:'enderlink-26.1-fabric-1.0.0.jar',    note:'' },
+  { mc:'26.1',     java:'25', loader:'Forge',  file:'enderlink-26.1-forge-1.0.0.jar',     note:'' },
+  { mc:'1.21.11',  java:'21', loader:'Fabric', file:'enderlink-1.21.11-fabric-1.0.0.jar', note:'' },
+  { mc:'1.21.11',  java:'21', loader:'Fabric', file:'enderlink-1.21.11-fabric-旧架构-1.0.0.jar', note:'首版实现，仅作对照' },
+  { mc:'1.21.1',   java:'21', loader:'Fabric', file:'enderlink-1.21.1-fabric-1.0.0.jar',  note:'' },
+  { mc:'1.21.1',   java:'21', loader:'Forge',  file:'enderlink-1.21.1-forge-1.0.0.jar',   note:'' },
+  { mc:'1.20.1',   java:'17', loader:'Fabric', file:'enderlink-1.20.1-fabric-1.0.0.jar',  note:'' },
+  { mc:'1.20.1',   java:'17', loader:'Forge',  file:'enderlink-1.20.1-forge-1.0.0.jar',   note:'' },
+  { mc:'1.18.2',   java:'17', loader:'Fabric', file:'enderlink-1.18.2-fabric-1.0.0.jar',  note:'' },
+  { mc:'1.18.2',   java:'17', loader:'Forge',  file:'enderlink-1.18.2-forge-1.0.0.jar',   note:'' },
+  { mc:'1.16.5',   java:'8',  loader:'Fabric', file:'enderlink-1.16.5-fabric-1.0.0.jar',  note:'' },
+  { mc:'1.16.5',   java:'8',  loader:'Forge',  file:'enderlink-1.16.5-forge-1.0.0.jar',   note:'' },
+  { mc:'1.12.2',   java:'8',  loader:'Forge',  file:'enderlink-1.12.2-forge-1.0.0.jar',   note:'' },
+];
+
+/* 按 MC 版本分组，保持数组顺序 */
+const order = [];
+const byMc = {};
+builds.forEach(function (b) {
+  if (!byMc[b.mc]) { byMc[b.mc] = []; order.push(b.mc); }
+  byMc[b.mc].push(b);
+});
+
+const groupsEl = document.getElementById('groups');
+order.forEach(function (mc) {
+  const items = byMc[mc];
+  const java = items[0].java;
+  const group = document.createElement('div');
+  group.className = 'group';
+  group.setAttribute('data-reveal', '');
+
+  const head = document.createElement('div');
+  head.className = 'group-head';
+  const ver = document.createElement('span');
+  ver.className = 'ver';
+  ver.textContent = mc;
+  const meta = document.createElement('span');
+  meta.className = 'meta';
+  meta.textContent = 'Java ' + java;
+  head.appendChild(ver);
+  head.appendChild(meta);
+
+  const rows = document.createElement('div');
+  rows.className = 'rows';
+
+  items.forEach(function (b) {
+    const row = document.createElement('div');
+    row.className = 'row';
+
+    const ld = document.createElement('span');
+    ld.className = 'loader ' + b.loader.toLowerCase();
+    ld.textContent = b.loader;
+    row.appendChild(ld);
+
+    if (b.note) {
+      const note = document.createElement('span');
+      note.className = 'note';
+      note.textContent = b.note;
+      row.appendChild(note);
+    }
+
+    const jv = document.createElement('span');
+    jv.className = 'java';
+    jv.textContent = 'Java ' + java;
+    row.appendChild(jv);
+
+    const a = document.createElement('a');
+    a.className = 'dl';
+    a.href = RAW + encodeURIComponent(b.file);
+    a.setAttribute('download', '');
+    a.textContent = '下载 jar';
+    row.appendChild(a);
+
+    rows.appendChild(row);
+  });
+
+  group.appendChild(head);
+  group.appendChild(rows);
+  groupsEl.appendChild(group);
+});
+
+/* 最新版按钮指向第一个构建 */
+document.getElementById('latest').href = RAW + encodeURIComponent(builds[0].file);
+
+/* ===== 滚动入场 ===== */
+const io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+
+document.querySelectorAll('[data-reveal]').forEach(function (el, i) {
+  el.style.transitionDelay = Math.min(i * 40, 240) + 'ms';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
