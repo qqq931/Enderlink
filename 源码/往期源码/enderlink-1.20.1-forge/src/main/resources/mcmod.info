@@ -1,0 +1,10 @@
+[{
+  "modid": "enderlink",
+  "name": "EnderLink",
+  "description": "Shared ender chest for a small group. 27 shared slots, invites, per-player and per-item blocklists, master console, one-click import from the vanilla ender chest, identity binding and full localization.",
+  "version": "1.0.0",
+  "mcversion": "1.16.5",
+  "authorList": ["AL"],
+  "credits": "AL",
+  "logoFile": "assets/enderlink/textures/logo.png"
+}]

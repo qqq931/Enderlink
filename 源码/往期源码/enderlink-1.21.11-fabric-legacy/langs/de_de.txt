@@ -1,0 +1,203 @@
+Dieser Gegenstand ist gesperrt
+Der Besitzer erlaubt weder Entnahme noch Einlage
+Zurück
+Schließen
+Aktualisieren
+An
+Aus
+Einladung zur geteilten Endertruhe
+%s möchte eine Endertruhe mit dir teilen
+Du kannst auch im Chat auf [Annehmen] / [Ablehnen] klicken
+Annehmen
+Ablehnen
+Einstellungen
+Chat-Hinweise und Rechte-Schalter
+Öffnen
+Endertruhe von %s öffnen
+Vorherige Seite
+Nächste Seite
+Ja
+Nein
+Freigabe von %s annehmen
+Freigabe von %s ablehnen
+Freigaben
+Zugriff abgeben
+Verwalten, mit wem ich teile und was gesperrt ist
+Diese Freigabe aufgeben
+Inventar
+Hinweise
+· Dies ist eine geteilte Endertruhe
+· Inhalt ist unabhängig von der normalen Endertruhe
+· Der Besitzer kann den Zugriff jederzeit entziehen
+· Chat-Hinweise lassen sich in den Einstellungen abschalten
+Freigabe
+Für mich freigegeben
+Noch keine Freigabe verfügbar
+Nimm eine Einladung im Chat an, sobald du eingeladen wirst
+Offene Einladungen
+Keine
+Freigaben
+Ich teile mit · %s
+Entziehen
+Zugriff von %s entziehen
+Sperren
+Gegenstände wählen, die %s nicht entnehmen darf
+Genehmigen
+Zugriff an das neue Gerät %s binden (auch möglich, während er offline ist)
+Neu binden
+Die Geräteanmeldedaten stimmen nicht (evtl. Kontoübernahme). Wenn er es wirklich ist, dieses Gerät binden
+Vanilla importieren
+Gegenstände aus der normalen Endertruhe in die geteilte Truhe verschieben (mit Backup und doppelter Bestätigung)
+Zurück zur Truhe
+Du teilst noch mit niemandem
+Angenommen
+Ausstehend
+Gesperrt %s
+Gerätewechsel offen %s
+Premium-Konto
+Gerät %s
+Gerät passt nicht
+Kein Gerät gebunden
+Spieler online einladen (Namen anklicken)
+%s einladen, meine Endertruhe zu teilen
+Keine weiteren Spieler online
+Gesperrte Gegenstände
+Gesperrte Gegenstände · %s
+Gesperrte Gegenstände kann man weder nehmen noch einlegen
+%s gesperrt (Symbol anklicken zum Aufheben)
+Noch nichts gesperrt
+Inventar
+Truhe
+Truheninhalt neu einlesen
+Inventargegenstand anklicken zum Sperren
+Truhengegenstand anklicken zum Sperren
+Änderungen wirken sofort und werden an den Spieler gesendet
+%s (anklicken zum Sperren)
+%s (anklicken zum Aufheben)
+Einstellungen
+Chat-Hinweise und Rechte-Schalter · in der Welt gespeichert
+Zeile anklicken zum Umschalten, wirkt sofort und wird in die json geschrieben
+Schließen
+Identitätsschlüssel
+Wo die Identitätsdatei dieses PCs liegt und wie man sie sichert
+An
+Aus
+Besitzer · Hinweis beim Entnehmen
+Im Chat melden, wenn jemand aus meiner Truhe nimmt
+Besitzer · Hinweis beim Einlegen
+Im Chat melden, wenn jemand in meine Truhe legt
+Gast · Hinweis beim Entnehmen
+Mich einmal melden, wenn ich aus einer fremden Truhe nehme
+Gast · Hinweis beim Einlegen
+Mich einmal melden, wenn ich in eine fremde Truhe lege
+Roter Rahmen für gesperrte Gegenstände
+Beim Berühren eines gesperrten Gegenstands oben einen roten Hinweis zeigen
+Gäste dürfen einlegen
+Wenn aus, können geteilte Spieler nur entnehmen
+Identitätsschlüssel
+Datei
+Kurzer Schlüsselcode
+Anmeldedaten für die Meldung
+= Schlüssel + Gerätefingerabdruck (%s)
+Konto
+Mehrere Konten auf einem PC erhalten jeweils eigene Anmeldedaten
+· Die Datei wird bei jedem Login neu gelesen; speichern genügt, wirksam beim nächsten Login
+· Der Wert wird aus Schlüssel + Fingerabdruck + Konto berechnet, eine Kopie auf einem anderen PC ergibt also einen anderen Wert
+· Ein Backup dieser Datei erlaubt die Wiederherstellung nach einem PC-Wechsel; Löschen gilt als neues Gerät und braucht die Freigabe des Besitzers
+· Gib das secret darin niemals weiter, es ist die Identität deines Geräts
+Neu einlesen
+Nach dem Bearbeiten der json ist kein Neustart nötig
+Neu eingelesen und die Anmeldedaten an den Server gemeldet
+Pfad kopieren
+Dateipfad für ein eigenes Backup kopieren
+Pfad in die Zwischenablage kopiert
+Ordner öffnen
+Konfigurationsordner geöffnet
+Zurück zu den Einstellungen
+§a[Genehmigen]
+Wenn er es ist, an dieses neue Gerät binden
+§c[Nicht genehmigen]
+Wenn nicht, den Zugriff sofort entziehen
+§a[Annehmen]
+Diese Freigabe annehmen
+§c[Ablehnen]
+Diese Freigabe ablehnen
+§a[Import bestätigen]
+In die geteilte Truhe verschieben und die normale Truhe leeren (vorher Backup)
+§7[Abbrechen]
+Nichts tun
+§e[EnderLink] §f%s §e möchte den Zugriff an das neue Gerät §f%s§e binden (PC-Wechsel oder jemand mit demselben Namen)
+§e[EnderLink] §f%s
+§7Vanilla belegt §f%s §7Platz · Geteilte Truhe belegt §f%s
+§a[EnderLink] §f%s
+§c[EnderLink] §f%s
+§e[EnderLink] §f%s §e möchte eine Endertruhe mit dir teilen
+    §8Alternativ /enderlink accept %s
+§c[EnderLink] Die Endertruhe des anderen wurde nicht gefunden
+§c[EnderLink] Du hast keinen Zugriff auf diese Endertruhe
+§c[EnderLink] Kann nicht öffnen: §f%s §7(ein Gerätewechsel-Antrag wurde gestellt; nutzbar nach Freigabe durch den Besitzer)
+§c[EnderLink] §f%s §c wollte deine Truhe öffnen, aber die Gerätedaten passen nicht, blockiert. Neues Gerät ist §f%s§c. Wenn er es ist, in „Freigaben“ auf „Genehmigen“ klicken oder §f/enderlink trust %s ausführen
+Endertruhe · Geteilt
+Endertruhe von %s
+§c[EnderLink] Dieser Spieler ist offline; lade ihn nach dem Login ein
+§c[EnderLink] Du kannst dich nicht selbst einladen
+§e[EnderLink] Du teilst bereits mit %s
+§a[EnderLink] Einladung an %s gesendet
+§a[EnderLink] Zugriff von %s entzogen
+§c[EnderLink] %s hat die Freigabe an dich entzogen
+§c[EnderLink] Du teilst mit diesem Spieler nicht
+§c[EnderLink] §f%s §c ist offline und es gibt keinen Gerätewechsel-Antrag. Genehmige ihn in „Freigaben“, sobald er online ist
+§7[EnderLink] Auf Premium-Servern wird über die Mojang-UUID identifiziert, keine Gerätebindung nötig
+§c[EnderLink] Der Client des anderen hat keine Gerätedaten gesendet (evtl. Mod fehlt), Bindung nicht möglich
+§a[EnderLink] Die Freigabe von §f%s §a wurde an Gerät %s gebunden, er kann sie jetzt öffnen
+§a[EnderLink] %s hat dieses Gerät genehmigt, du kannst die Truhe jetzt öffnen
+§a[EnderLink] Du hast den Zugriff auf die Endertruhe von %s abgegeben
+§e[EnderLink] %s hat deine Freigabe abgegeben
+§c[EnderLink] Diese Freigabe ist an ein anderes Gerät gebunden und kann wegen Konto-Schutz nicht direkt angenommen werden. Bitte den Besitzer, in „Freigaben“ auf „Neu binden“ zu klicken, oder §f/enderlink trust %s auszuführen
+§c[EnderLink] Die Gerätedaten von §f%s §c passen nicht zum Eintrag, Annahme blockiert (evtl. Kontoübernahme). Wenn er es ist, §f/enderlink trust %s ausführen
+§a[EnderLink] Freigabe von %s angenommen
+§a[EnderLink] %s hat deine Freigabe angenommen
+§7[EnderLink] Freigabe von %s abgelehnt
+§7[EnderLink] %s hat deine Freigabe abgelehnt
+§7[EnderLink] §f%s §7 hat §f%s §7x%s §7 aus der Endertruhe von §f%s §7 genommen
+§7[EnderLink] §f%s §7 hat §f%s §7x%s §7 in die Endertruhe von §f%s §7 gelegt
+§7[EnderLink] §cDu teilst nicht mit Spieler §f%s
+§7[EnderLink] §cDu hast noch keine Endertruhen-Daten
+§7[EnderLink] §f%s §7gesperrt: §f%s
+Keine
+§e[EnderLink] §7Verfügbar: §f%s §7Offen: §f%s
+§a[EnderLink] Konfiguration neu eingelesen
+§e[EnderLink] §7Identifikation: §f%s
+Premium-Konto-UUID (keine Gerätebindung)
+Offline-UUID + Gerätedaten
+§7Gerätenummer §f%s §7(gespeichert in config/enderlink-identity.json, ändert sich bei PC-Wechsel oder Löschen)
+§7Deine UUID §f%s
+§c[EnderLink] Achtung: §f%s §c hat sich mit anderen Gerätedaten angemeldet (PC-Wechsel oder jemand mit demselben Namen). Öffnen blockiert, neues Gerät §f%s§c. Wenn er es ist: „Genehmigen“ in „Freigaben“ oder §f/enderlink trust %s
+Dieser Befehl ist nur für Spieler
+Du hast keinen Zugriff auf die Truhe von %s
+Die Item-ID muss namespace:pfad sein, z. B. minecraft:diamond
+Keine offene Einladung von %s
+§e/enderlink open <Besitzer> §7— fremde Endertruhe öffnen
+§e/enderlink accept|reject <Besitzer> §7— Einladung annehmen oder ablehnen
+§e/enderlink leave <Besitzer> §7— Zugriff abgeben
+§e/enderlink list §7— verfügbare Truhen und offene Einladungen
+§e/enderlink invite <Spieler> §7— zur Freigabe einladen
+§e/enderlink revoke <Spieler> §7— Zugriff entziehen
+§e/enderlink ban <Spieler> [Item-ID] §7— Sperren anzeigen/umschalten
+§e/enderlink unban <Spieler> <Item-ID> §7— Sperre aufheben
+§e/enderlink manage §7— Freigabe-Bildschirm öffnen
+§e/enderlink config §7— Einstellungen öffnen
+§e/enderlink import §7— normale Endertruhe in die geteilte verschieben (Vorschau)
+§e/enderlink import confirm §7— Import bestätigen und normale Truhe leeren
+§e/enderlink trust <Spieler> §7— Gerätewechsel genehmigen (kein gleichzeitiges Online nötig)
+§e/enderlink id §7— Gerätenummer anzeigen (zum Abgleichen)
+§e/enderlink reload §7— Konfigurationsdatei neu einlesen
+Die normale Endertruhe ist leer, es gibt nichts zu verschieben
+Die geteilte Truhe fasst diese %s Gegenstände nicht (%s übrig). Leere zuerst die geteilte Truhe. Aus Sicherheit wurde diesmal nichts verschoben.
+Die normale Endertruhe enthält %s Gegenstände, alle können verschoben werden
+Backup der Vanilla-Daten fehlgeschlagen, Import abgebrochen (Vanilla unverändert)
+Speichern der geteilten Truhe fehlgeschlagen, zurückgerollt (Vanilla unverändert), bitte Serverlog prüfen
+%s Gegenstände importiert; die normale Endertruhe ist leer (Backup: %s)
+Die Gerätedaten dieser Anmeldung passen nicht zum Eintrag bei der Freigabe
+Keine Gerätedaten empfangen; prüfe, ob beide EnderLink installiert haben
+Die Gerätedaten dieses PCs passen nicht zum Eintrag

@@ -1,0 +1,203 @@
+Este objeto está bloqueado
+El dueño no permite sacarlo ni meterlo
+Volver
+Cerrar
+Recargar
+Sí
+No
+Invitación al cofre del End compartido
+%s quiere compartir un cofre del End contigo
+También puedes pulsar [Aceptar] / [Rechazar] en el chat
+Aceptar
+Rechazar
+Ajustes
+Avisos del chat e interruptores de permisos
+Abrir
+Abrir el cofre del End de %s
+Página anterior
+Página siguiente
+Sí
+No
+Aceptar el uso compartido de %s
+Rechazar el uso compartido de %s
+Compartidos
+Devolver acceso
+Gestionar con quién comparto y qué está bloqueado
+Renunciar a este acceso
+Inventario
+Consejos
+· Este es un cofre del End compartido
+· El contenido es independiente del cofre del End normal
+· El dueño puede retirar el acceso en cualquier momento
+· Los avisos del chat se apagan en Ajustes
+Compartido
+Compartido conmigo
+Aún no hay ningún cofre disponible
+Acepta la invitación en el chat cuando te inviten
+Invitaciones pendientes
+Ninguna
+Compartidos
+Comparto con · %s
+Retirar
+Retirar el acceso de %s
+Bloquear
+Elegir objetos que %s no puede sacar
+Aprobar
+Vincular el acceso al dispositivo nuevo %s (aunque esté desconectado)
+Revincular
+Los datos del dispositivo no coinciden (posible suplantación). Si eres tú, vincula este dispositivo
+Importar el cofre normal
+Mover el contenido del cofre del End normal al compartido (con copia de seguridad y doble confirmación)
+Volver al cofre
+Todavía no compartes con nadie
+Aceptado
+Pendiente
+Bloqueado %s
+Cambio de dispositivo pendiente %s
+Cuenta oficial
+Dispositivo %s
+Dispositivo distinto
+Sin dispositivo vinculado
+Invitar a un jugador conectado (pulsa un nombre)
+Invitar a %s a compartir mi cofre del End
+No hay otros jugadores conectados
+Objetos bloqueados
+Objetos bloqueados · %s
+Los objetos bloqueados no se pueden sacar ni meter
+%s bloqueado(s) (pulsa un icono para desbloquear)
+Aún no hay objetos bloqueados
+Inventario
+Cofre
+Volver a leer el contenido del cofre
+Pulsa un objeto del inventario para bloquearlo
+Pulsa un objeto del cofre para bloquearlo
+Los cambios se aplican al instante y se sincronizan
+%s (pulsa para bloquear)
+%s (pulsa para desbloquear)
+Ajustes
+Avisos del chat y permisos · guardado en el mundo
+Pulsa una fila para cambiar; se aplica al instante y se escribe en el json
+Cerrar
+Clave de identidad
+Dónde está el archivo de identidad de este PC y cómo copiarlo
+Sí
+No
+Dueño · aviso al sacar
+Avisarme en el chat cuando alguien saque de mi cofre
+Dueño · aviso al meter
+Avisarme en el chat cuando alguien meta en mi cofre
+Visitante · aviso al sacar
+Avisarme también cuando yo saque de otro cofre
+Visitante · aviso al meter
+Avisarme también cuando yo meta en otro cofre
+Marco rojo de objetos bloqueados
+Mostrar un aviso rojo arriba al tocar un objeto bloqueado
+Permitir meter a los visitantes
+Si se desactiva, los jugadores compartidos solo pueden sacar
+Clave de identidad
+Archivo
+Código corto de la clave
+Credencial enviada
+= clave + huella del equipo (%s)
+Cuenta
+Varias cuentas en un mismo PC tienen credenciales distintas
+· El archivo se relee en cada inicio de sesión; guárdalo y se aplicará la próxima vez
+· El valor se calcula con «clave + huella + cuenta», así que una copia en otro PC dará otro valor
+· Guarda una copia de este archivo para recuperarte al cambiar de PC; borrarlo equivale a un dispositivo nuevo y requiere la aprobación del dueño
+· Nunca compartas el secret que contiene: es la identidad de tu dispositivo
+Releer
+No hace falta reiniciar el juego tras editar el json
+Archivo releído y credencial enviada al servidor
+Copiar ruta
+Copiar la ruta del archivo para tu copia de seguridad
+Ruta copiada al portapapeles
+Abrir carpeta
+Carpeta de configuración abierta
+Volver a Ajustes
+§a[Aprobar]
+Si eres tú, vincular a este dispositivo nuevo
+§c[No aprobar]
+Si no eres tú, retirar el acceso
+§a[Aceptar]
+Aceptar este uso compartido
+§c[Rechazar]
+Rechazar este uso compartido
+§a[Confirmar importación]
+Mover al cofre compartido y vaciar el cofre normal (con copia previa)
+§7[Cancelar]
+No hacer nada
+§e[EnderLink] §f%s §e pide vincular el acceso al dispositivo nuevo §f%s§e (cambió de PC o alguien usa ese nombre)
+§e[EnderLink] §f%s
+§7Cofre normal: §f%s §7hueco(s) · Compartido: §f%s
+§a[EnderLink] §f%s
+§c[EnderLink] §f%s
+§e[EnderLink] §f%s §e quiere compartir un cofre del End contigo
+    §8También /enderlink accept %s
+§c[EnderLink] No se encuentra el cofre del End de esa persona
+§c[EnderLink] No tienes acceso a ese cofre del End
+§c[EnderLink] No se puede abrir: §f%s §7(se envió una solicitud de cambio de dispositivo; funcionará cuando el dueño la apruebe)
+§c[EnderLink] §f%s §c intentó abrir tu cofre, pero los datos del dispositivo no coinciden; bloqueado. Su dispositivo nuevo es §f%s§c. Si eres tú, pulsa «Aprobar» en Compartidos o ejecuta §f/enderlink trust %s
+Cofre del End · Compartido
+Cofre del End de %s
+§c[EnderLink] Ese jugador no está conectado; invítalo cuando entre
+§c[EnderLink] No puedes invitarte a ti mismo
+§e[EnderLink] Ya compartes con %s
+§a[EnderLink] Invitación enviada a %s
+§a[EnderLink] Acceso de %s retirado
+§c[EnderLink] %s retiró el cofre que te compartía
+§c[EnderLink] No compartes con ese jugador
+§c[EnderLink] §f%s §c no está conectado y no hay solicitud de cambio de dispositivo. Apruébala en Compartidos cuando entre
+§7[EnderLink] En servidores oficiales se usa el UUID de Mojang, sin vincular dispositivos
+§c[EnderLink] Su cliente no envió credencial de dispositivo (¿sin el mod?); no se puede vincular
+§a[EnderLink] El acceso de §f%s §a quedó vinculado al dispositivo %s; ya puede abrirlo
+§a[EnderLink] %s aprobó este dispositivo; ya puedes abrir su cofre
+§a[EnderLink] Devolviste el acceso al cofre del End de %s
+§e[EnderLink] %s devolvió el cofre que le compartías
+§c[EnderLink] Este acceso está vinculado a otro dispositivo y no se puede aceptar directamente (protección contra suplantación). Pide al dueño que pulse «Revincular» en Compartidos o ejecute §f/enderlink trust %s
+§c[EnderLink] La credencial de §f%s §c no coincide con el registro; aceptación bloqueada (posible suplantación). Si eres tú, ejecuta §f/enderlink trust %s
+§a[EnderLink] Acceso de %s aceptado
+§a[EnderLink] %s aceptó tu acceso
+§7[EnderLink] Acceso de %s rechazado
+§7[EnderLink] %s rechazó tu acceso
+§7[EnderLink] §f%s §7 sacó §f%s §7x%s §7 del cofre de §f%s
+§7[EnderLink] §f%s §7 metió §f%s §7x%s §7 en el cofre de §f%s
+§7[EnderLink] §cNo compartes con el jugador §f%s
+§7[EnderLink] §cAún no tienes datos de cofre
+§7[EnderLink] §f%s §7bloqueado: §f%s
+Ninguno
+§e[EnderLink] §7Disponible: §f%s §7Pendiente: §f%s
+§a[EnderLink] Configuración releída
+§e[EnderLink] §7Identificación: §f%s
+UUID de cuenta oficial (sin vincular dispositivo)
+UUID sin conexión + credencial de dispositivo
+§7Número de este dispositivo §f%s §7(guardado en config/enderlink-identity.json; cambia si cambias de PC o borras el archivo)
+§7Tu UUID §f%s
+§c[EnderLink] Atención: §f%s §c entró con otra credencial de dispositivo (cambió de PC o alguien con ese nombre). Se bloqueó la apertura y se registró el dispositivo nuevo §f%s§c. Si eres tú: «Aprobar» en Compartidos o §f/enderlink trust %s
+Este comando solo lo pueden usar jugadores
+No tienes acceso al cofre de %s
+El id del objeto debe ser espacio:ruta, por ejemplo minecraft:diamond
+No hay invitación pendiente de %s
+§e/enderlink open <dueño> §7— abrir el cofre de otra persona
+§e/enderlink accept|reject <dueño> §7— aceptar o rechazar una invitación
+§e/enderlink leave <dueño> §7— devolver el acceso
+§e/enderlink list §7— ver cofres disponibles e invitaciones
+§e/enderlink invite <jugador> §7— invitar a compartir
+§e/enderlink revoke <jugador> §7— retirar el acceso
+§e/enderlink ban <jugador> [id] §7— ver o cambiar bloqueos
+§e/enderlink unban <jugador> <id> §7— desbloquear un objeto
+§e/enderlink manage §7— abrir la pantalla de compartidos
+§e/enderlink config §7— abrir los ajustes
+§e/enderlink import §7— mover el cofre normal al compartido (vista previa)
+§e/enderlink import confirm §7— confirmar la importación y vaciar el normal
+§e/enderlink trust <jugador> §7— aprobar un cambio de dispositivo (sin estar conectados a la vez)
+§e/enderlink id §7— ver el número de este dispositivo (para comprobar)
+§e/enderlink reload §7— releer el archivo de configuración
+El cofre del End normal está vacío, no hay nada que mover
+El cofre compartido no admite estos %s objeto(s) (faltan %s). Vacíalo primero. Por seguridad no se movió nada.
+El cofre normal tiene %s objeto(s); todos caben en el compartido
+No se pudo hacer la copia de los datos normales; importación cancelada (sin tocar el cofre normal)
+No se pudo guardar el cofre compartido; se deshizo (sin tocar el cofre normal); revisa el registro del servidor
+%s objeto(s) importados; el cofre normal quedó vacío (copia: %s)
+La credencial de este inicio de sesión no coincide con el registro del acceso
+No se recibió tu credencial de dispositivo; comprueba que ambos tienen EnderLink
+La credencial de este dispositivo no coincide con el registro

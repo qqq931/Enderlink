@@ -1,0 +1,203 @@
+Cet objet est bloqué
+Le propriétaire n'autorise ni la prise ni le dépôt
+Retour
+Fermer
+Rafraîchir
+Oui
+Non
+Invitation au coffre de l'End partagé
+%s souhaite partager un coffre de l'End avec vous
+Vous pouvez aussi cliquer [Accepter] / [Refuser] dans le chat
+Accepter
+Refuser
+Réglages
+Notifications du chat et interrupteurs de droits
+Ouvrir
+Ouvrir le coffre de l'End de %s
+Page précédente
+Page suivante
+Oui
+Non
+Accepter le partage de %s
+Refuser le partage de %s
+Partages
+Rendre l'accès
+Gérer mes partages et les objets bloqués
+Abandonner ce partage
+Inventaire
+Astuces
+· Ceci est un coffre de l'End partagé
+· Le contenu est distinct du coffre de l'End vanilla
+· Le propriétaire peut retirer l'accès à tout moment
+· Les notifications se coupent dans les réglages
+Partage
+Partagé avec moi
+Aucun partage disponible
+Acceptez une invitation dans le chat quand on vous invite
+Invitations en attente
+Aucune
+Partages
+Je partage avec · %s
+Retirer
+Retirer l'accès de %s
+Bloquer
+Choisir les objets que %s ne peut pas prendre
+Approuver
+Lier l'accès au nouvel appareil %s (possible même hors ligne)
+Relier
+Les identifiants d'appareil ne correspondent pas (usurpation possible). Si c'est bien lui, lier cet appareil
+Importer le coffre vanilla
+Déplacer le contenu du coffre de l'End vanilla vers le coffre partagé (sauvegarde puis double confirmation)
+Retour au coffre
+Vous ne partagez encore avec personne
+Accepté
+En attente
+Bloqué %s
+Changement d'appareil en attente %s
+Compte officiel
+Appareil %s
+Appareil différent
+Aucun appareil lié
+Inviter un joueur en ligne (cliquez un nom)
+Inviter %s à partager mon coffre de l'End
+Aucun autre joueur en ligne
+Objets bloqués
+Objets bloqués · %s
+Les objets bloqués ne peuvent être ni pris ni déposés
+%s bloqué(s) (cliquez une icône pour débloquer)
+Aucun objet bloqué
+Inventaire
+Coffre
+Relire le contenu du coffre
+Cliquez un objet de l'inventaire pour le bloquer
+Cliquez un objet du coffre pour le bloquer
+Les changements s'appliquent aussitôt et sont synchronisés
+%s (cliquer pour bloquer)
+%s (cliquer pour débloquer)
+Réglages
+Notifications du chat et droits · enregistré dans le monde
+Cliquez une ligne pour basculer, appliqué aussitôt et écrit dans le json
+Fermer
+Clé d'identité
+Où se trouve le fichier d'identité de ce PC et comment le sauvegarder
+Oui
+Non
+Propriétaire · notification de prise
+Me prévenir dans le chat quand quelqu'un prend dans mon coffre
+Propriétaire · notification de dépôt
+Me prévenir dans le chat quand quelqu'un dépose dans mon coffre
+Visiteur · notification de prise
+Me prévenir aussi quand je prends dans le coffre d'un autre
+Visiteur · notification de dépôt
+Me prévenir aussi quand je dépose dans le coffre d'un autre
+Cadre rouge des objets bloqués
+Afficher un avertissement rouge en haut quand on touche un objet bloqué
+Autoriser le dépôt des visiteurs
+Si désactivé, les joueurs partagés peuvent seulement prendre
+Clé d'identité
+Fichier
+Code court de la clé
+Justificatif envoyé
+= clé + empreinte de la machine (%s)
+Compte
+Plusieurs comptes sur un même PC ont chacun leur justificatif
+· Le fichier est relu à chaque connexion ; enregistrez-le, il s'applique à la prochaine connexion
+· La valeur est calculée à partir de « clé + empreinte + compte », une copie sur un autre PC donnera une autre valeur
+· Sauvegardez ce fichier pour récupérer après un changement de PC ; le supprimer équivaut à un nouvel appareil et exige l'accord du propriétaire
+· Ne transmettez jamais le secret qu'il contient, c'est l'identité de votre appareil
+Relire
+Pas besoin de redémarrer le jeu après avoir modifié le json
+Fichier relu et justificatif envoyé au serveur
+Copier le chemin
+Copier le chemin du fichier pour votre sauvegarde
+Chemin copié dans le presse-papiers
+Ouvrir le dossier
+Dossier de configuration ouvert
+Retour aux réglages
+§a[Approuver]
+Si c'est bien lui, lier à ce nouvel appareil
+§c[Ne pas approuver]
+Sinon, retirer immédiatement l'accès
+§a[Accepter]
+Accepter ce partage
+§c[Refuser]
+Refuser ce partage
+§a[Confirmer l'import]
+Déplacer dans le coffre partagé et vider le coffre vanilla (sauvegarde d'abord)
+§7[Annuler]
+Ne rien faire
+§e[EnderLink] §f%s §e demande à lier l'accès au nouvel appareil §f%s§e (changement de PC, ou quelqu'un d'autre avec ce nom)
+§e[EnderLink] §f%s
+§7Vanilla : §f%s §7emplacement(s) · Coffre partagé : §f%s
+§a[EnderLink] §f%s
+§c[EnderLink] §f%s
+§e[EnderLink] §f%s §e souhaite partager un coffre de l'End avec vous
+    §8Ou /enderlink accept %s
+§c[EnderLink] Coffre de l'End introuvable
+§c[EnderLink] Vous n'avez pas accès à ce coffre de l'End
+§c[EnderLink] Impossible d'ouvrir : §f%s §7(une demande de changement d'appareil a été envoyée ; utilisable après accord du propriétaire)
+§c[EnderLink] §f%s §c a tenté d'ouvrir votre coffre, mais les identifiants d'appareil ne correspondent pas, bloqué. Nouvel appareil : §f%s§c. Si c'est bien lui, cliquez « Approuver » dans Partages ou lancez §f/enderlink trust %s
+Coffre de l'End · Partagé
+Coffre de l'End de %s
+§c[EnderLink] Ce joueur est hors ligne ; invitez-le après sa connexion
+§c[EnderLink] Vous ne pouvez pas vous inviter vous-même
+§e[EnderLink] Vous partagez déjà avec %s
+§a[EnderLink] Invitation envoyée à %s
+§a[EnderLink] Accès de %s retiré
+§c[EnderLink] %s a retiré le partage qu'il vous accordait
+§c[EnderLink] Vous ne partagez pas avec ce joueur
+§c[EnderLink] §f%s §c est hors ligne et aucune demande de changement d'appareil. Approuvez dans Partages à sa connexion
+§7[EnderLink] Sur un serveur officiel, l'UUID Mojang identifie les joueurs : aucune liaison d'appareil
+§c[EnderLink] Le client d'en face n'a pas envoyé d'identifiant d'appareil (mod absent ?), liaison impossible
+§a[EnderLink] Le partage de §f%s §a est lié à l'appareil %s, il peut l'ouvrir normalement
+§a[EnderLink] %s a approuvé cet appareil, vous pouvez ouvrir son coffre
+§a[EnderLink] Vous avez rendu l'accès au coffre de l'End de %s
+§e[EnderLink] %s a rendu le partage que vous lui accordiez
+§c[EnderLink] Ce partage est lié à un autre appareil et ne peut être accepté directement (protection contre l'usurpation). Demandez au propriétaire de cliquer « Relier » dans Partages, ou lancez §f/enderlink trust %s
+§c[EnderLink] Les identifiants de §f%s §c ne correspondent pas, acceptation bloquée (usurpation possible). Si c'est bien lui, lancez §f/enderlink trust %s
+§a[EnderLink] Partage de %s accepté
+§a[EnderLink] %s a accepté votre partage
+§7[EnderLink] Partage de %s refusé
+§7[EnderLink] %s a refusé votre partage
+§7[EnderLink] §f%s §7 a pris §f%s §7x%s §7 dans le coffre de §f%s
+§7[EnderLink] §f%s §7 a déposé §f%s §7x%s §7 dans le coffre de §f%s
+§7[EnderLink] §cVous ne partagez pas avec le joueur §f%s
+§7[EnderLink] §cVous n'avez pas encore de données de coffre
+§7[EnderLink] §f%s §7bloqué : §f%s
+Aucun
+§e[EnderLink] §7Disponible : §f%s §7En attente : §f%s
+§a[EnderLink] Configuration relue
+§e[EnderLink] §7Identification : §f%s
+UUID du compte officiel (sans liaison d'appareil)
+UUID hors ligne + justificatif d'appareil
+§7Numéro de cet appareil §f%s §7(stocké dans config/enderlink-identity.json, change si vous changez de PC ou supprimez le fichier)
+§7Votre UUID §f%s
+§c[EnderLink] Attention : §f%s §c s'est connecté avec d'autres identifiants d'appareil (changement de PC, ou quelqu'un avec le même nom). Ouverture bloquée, nouvel appareil §f%s§c. Si c'est bien lui : « Approuver » dans Partages, ou §f/enderlink trust %s
+Cette commande est réservée aux joueurs
+Vous n'avez pas accès au coffre de %s
+L'id d'objet doit être espace:noms, par ex. minecraft:diamond
+Aucune invitation en attente de %s
+§e/enderlink open <propriétaire> §7— ouvrir le coffre d'un autre
+§e/enderlink accept|reject <propriétaire> §7— accepter ou refuser une invitation
+§e/enderlink leave <propriétaire> §7— rendre l'accès
+§e/enderlink list §7— lister les coffres disponibles et invitations
+§e/enderlink invite <joueur> §7— inviter à un partage
+§e/enderlink revoke <joueur> §7— retirer l'accès
+§e/enderlink ban <joueur> [id] §7— voir ou basculer un blocage
+§e/enderlink unban <joueur> <id> §7— débloquer un objet
+§e/enderlink manage §7— ouvrir l'écran des partages
+§e/enderlink config §7— ouvrir les réglages
+§e/enderlink import §7— déplacer le coffre vanilla dans le partagé (aperçu)
+§e/enderlink import confirm §7— confirmer l'import et vider le vanilla
+§e/enderlink trust <joueur> §7— approuver un changement d'appareil (sans être en ligne ensemble)
+§e/enderlink id §7— afficher le numéro de cet appareil (pour vérifier de vive voix)
+§e/enderlink reload §7— relire le fichier de configuration
+Le coffre de l'End vanilla est vide, rien à déplacer
+Le coffre partagé ne peut pas contenir ces %s objet(s) (%s en trop). Videz-le d'abord. Par sécurité, rien n'a été déplacé.
+Le coffre vanilla contient %s objet(s), tous peuvent être déplacés
+Échec de la sauvegarde des données vanilla, import annulé (vanilla intact)
+Échec de l'enregistrement du coffre partagé, annulé (vanilla intact), vérifiez le journal serveur
+%s objet(s) importé(s) ; le coffre vanilla est vide (sauvegarde : %s)
+Les identifiants d'appareil de cette connexion ne correspondent pas à l'enregistrement du partage
+Aucun identifiant d'appareil reçu ; vérifiez que les deux côtés ont EnderLink
+Les identifiants de cet appareil ne correspondent pas à l'enregistrement

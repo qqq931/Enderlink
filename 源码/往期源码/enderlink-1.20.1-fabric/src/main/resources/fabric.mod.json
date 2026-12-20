@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "enderlink",
+  "version": "${version}",
+  "name": "EnderLink",
+  "description": "Shared ender chest for a small group, with per-player item bans, identity checks and a master console.",
+  "authors": ["AL"],
+  "license": "All Rights Reserved",
+  "icon": "assets/enderlink/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.enderlink.EnderLink"],
+    "client": ["com.enderlink.client.EnderLinkClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "fabric": "*",
+    "minecraft": ">=1.20 <1.20.2"
+  }
+}

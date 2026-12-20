@@ -1,0 +1,142 @@
+# EnderLink 1.12.2 - 简体中文
+itemGroup.enderlink=EnderLink
+
+el.btn.accept=接受
+el.btn.reject=拒绝
+el.btn.manage=管理
+el.btn.config=配置
+el.btn.commands=指令
+el.btn.invite=邀请
+el.btn.trust=批准
+el.btn.revoke=收回
+el.btn.ban=禁取
+el.btn.import=导入
+el.btn.identity=身份
+el.btn.back=返回
+el.btn.copy=复制
+el.btn.reload=重读
+
+el.chest.own=我的末影箱
+el.chest.other=%s 的末影箱
+el.chest.hint.own=只有你能管理这个箱子
+el.chest.hint.viewer=可以拿取，也可以放入
+el.chest.hint.readonly=只能看，不能拿也不能放
+
+el.ui.main.title=共享末影箱
+el.ui.main.sub=%s · 已用 %s/27
+el.ui.main.mine=我的末影箱
+el.ui.main.used=已用 %s/27 · 点击打开
+el.ui.main.invited=邀请你共享 · 待处理
+el.ui.main.suspect=设备凭证不符，已拦截
+el.ui.main.pending=有新设备在申请，等你批准
+el.ui.main.bannedN=已禁取 %s 项
+el.ui.main.normal=可以正常取放
+el.ui.main.empty=还没有收到共享邀请
+el.ui.main.empty2=用 /enderlink invite <玩家> 邀请别人
+el.ui.main.footer=本机凭证 %s
+
+el.ui.manage.title=管理共享
+el.ui.manage.sub=名单里共 %s 人
+el.ui.manage.waiting=已邀请，等对方接受
+el.ui.manage.rebind=对方换了设备，等你批准
+el.ui.manage.bannedN=已禁取 %s 项
+el.ui.manage.normal=正常
+el.ui.manage.hint=输入玩家名，回车邀请
+el.ui.manage.empty=还没有共享给别人
+
+el.ui.ban.title=对 %s 禁取
+el.ui.ban.sub=点一下物品就切换禁取
+el.ui.ban.tab.chest=共享箱
+el.ui.ban.tab.inv=我的背包
+el.ui.ban.empty=这里没有物品
+el.ui.ban.count=已禁 %s 项
+el.ui.ban.hint=红框=禁止拿取
+
+el.ui.config.title=总控制台
+el.ui.config.sub=所有开关都在这里，指令 /enderlink config 同样可用
+
+el.cfg.notifyOwnerOnTake.name=别人取走时通知我
+el.cfg.notifyOwnerOnTake.desc=有人从我的箱子里拿东西，聊天栏提示
+el.cfg.notifyOwnerOnPut.name=别人放入时通知我
+el.cfg.notifyOwnerOnPut.desc=有人往我的箱子里放东西，聊天栏提示
+el.cfg.notifyViewerOnTake.name=我取别人东西时提示我
+el.cfg.notifyViewerOnTake.desc=自己操作也留一条记录
+el.cfg.notifyViewerOnPut.name=我放别人箱子时提示我
+el.cfg.notifyViewerOnPut.desc=自己操作也留一条记录
+el.cfg.showBlockedBanner.name=显示红框提示
+el.cfg.showBlockedBanner.desc=拿到被禁物品时屏幕顶部弹红框
+el.cfg.allowViewerPut.name=允许别人放入
+el.cfg.allowViewerPut.desc=关掉后对方只能拿不能放
+
+el.ui.id.title=身份与凭证
+el.ui.id.sub=换电脑或被顶号时看这里
+el.ui.id.account=账号
+el.ui.id.token=本机凭证
+el.ui.id.machine=机器指纹
+el.ui.id.serverToken=服务端记录
+el.ui.id.file=身份文件
+el.ui.id.note1=换电脑时把这个文件一起带走，凭证就不会变。
+el.ui.id.note2=文件被别人拿走也用不了：凭证和这台机器绑定。
+el.ui.id.copied=已复制到剪贴板
+
+el.ui.help.title=指令一览
+el.ui.help.sub=不打开界面也能做所有事
+
+el.hud.blocked=该物品被禁止：
+
+el.help.header=—— EnderLink 指令 ——
+el.help.open=/enderlink open [玩家] 打开自己的或别人的箱子
+el.help.list=/enderlink list 列出共享关系
+el.help.invite=/enderlink invite <玩家> 邀请共享
+el.help.accept=/enderlink accept <玩家> 接受邀请
+el.help.leave=/enderlink leave <玩家> 退出共享
+el.help.revoke=/enderlink revoke <玩家> 收回共享
+el.help.ban=/enderlink ban <玩家> [物品|hand] 禁止对方拿某物
+el.help.unban=/enderlink unban <玩家> <物品> 解除禁取
+el.help.import=/enderlink import 把原版末影箱物品搬进来
+el.help.trust=/enderlink trust <玩家> 批准对方换设备
+el.help.config=/enderlink config [键] 查看或切换开关
+el.help.id=/enderlink id 查看本机凭证
+
+el.msg.noSelfShare=不能和自己共享
+el.msg.playerOffline=玩家 %s 不在线
+el.msg.invited=已邀请 %s
+el.msg.inviteReceived=%s 邀请你共享末影箱
+el.msg.alreadyShared=%s 已经在共享你的箱子了
+el.msg.notInvited=没有来自 %s 的邀请
+el.msg.accepted=已接受 %s 的共享
+el.msg.acceptedOwner=%s 接受了你的共享
+el.msg.rejected=已拒绝 %s 的共享
+el.msg.rejectedOwner=%s 拒绝了你的共享
+el.msg.revoked=已收回 %s 的共享
+el.msg.revokedViewer=%s 收回了你的共享
+el.msg.left=已退出 %s 的箱子
+el.msg.leftOwner=%s 退出了你的箱子
+el.msg.notShared=你和 %s 之间没有共享关系
+el.msg.banned=已对 %s 禁取 %s
+el.msg.unbanned=已对 %s 解除 %s
+el.msg.blocked=%s 被禁止拿取
+el.msg.putDenied=主人不允许往箱子里放东西
+el.msg.suspectDenied=设备凭证不符，已拦截这次打开
+el.msg.rebindRequest=%s 换了设备，正在申请重新绑定，可用 /enderlink trust %s 批准
+el.msg.rebindApproved=已批准 %s 的新设备
+el.msg.rebindApprovedViewer=%s 批准了你的新设备
+el.msg.noPending=%s 没有待批准的换机申请
+el.msg.needItem=手上没有物品，也没有指定物品名
+el.msg.importDone=导入完成：搬走 %s 件，剩余 %s 件
+el.msg.importNone=原版末影箱是空的，没有需要导入的东西
+el.msg.importFail=导入失败：%s（原版物品未删除）
+el.msg.configSet=%s = %s
+el.msg.configList=当前开关：%s
+el.msg.identityShort=本机凭证 %s（账号 %s）
+el.msg.listHeader=—— 共享关系 ——
+el.msg.listLine=别人箱子：%s  %s  禁取 %s 项
+el.msg.listOwnerLine=我的箱子：%s  %s  禁取 %s 项
+el.msg.bansEmpty=%s 还没有被禁取的物品
+el.msg.banLine=%s（%s）
+el.msg.takeNotice=%s 从 %s 的箱子里取走了 %s x%d
+el.msg.takeSelfNotice=你从 %s 的箱子里取走了 %s x%d
+
+key.categories.enderlink=末影链接
+key.enderlink.list=打开共享列表
+el.ui.inventory=背包

@@ -1,0 +1,17 @@
+.gradle/
+build/
+out/
+stage/
+run/
+save-guard/
+*.log
+*.err
+*.tmp
+*.jar
+!MOD/*.jar
+
+# 26.x Fabric 工程手工编译所需的 Fabric API 模块，必须入库
+!源码/**/libs/*.jar
+
+# 按机器生成的 classpath（模板 cp.template.txt 会入库）
+cp.txt

@@ -1,0 +1,203 @@
+Este item está bloqueado
+O dono não permite retirar nem colocar
+Voltar
+Fechar
+Atualizar
+Sim
+Não
+Convite para o baú do End compartilhado
+%s quer compartilhar um baú do End com você
+Você também pode clicar em [Aceitar] / [Recusar] no chat
+Aceitar
+Recusar
+Configurações
+Avisos no chat e chaves de permissão
+Abrir
+Abrir o baú do End de %s
+Página anterior
+Próxima página
+Sim
+Não
+Aceitar o compartilhamento de %s
+Recusar o compartilhamento de %s
+Compartilhamentos
+Devolver acesso
+Gerenciar com quem compartilho e o que está bloqueado
+Abandonar este acesso
+Inventário
+Dicas
+· Este é um baú do End compartilhado
+· O conteúdo é separado do baú do End normal
+· O dono pode retirar o acesso a qualquer momento
+· Os avisos do chat podem ser desligados em Configurações
+Compartilhado
+Compartilhado comigo
+Nenhum baú disponível ainda
+Aceite o convite no chat quando alguém te convidar
+Convites pendentes
+Nenhum
+Compartilhamentos
+Compartilho com · %s
+Retirar
+Retirar o acesso de %s
+Bloquear
+Escolher itens que %s não pode retirar
+Aprovar
+Vincular o acesso ao novo dispositivo %s (mesmo se estiver offline)
+Revincular
+As credenciais do dispositivo não conferem (possível uso indevido da conta). Se for ele, vincule este dispositivo
+Importar o baú normal
+Mover o conteúdo do baú do End normal para o compartilhado (com backup e confirmação dupla)
+Voltar ao baú
+Você ainda não compartilha com ninguém
+Aceito
+Pendente
+Bloqueado %s
+Troca de dispositivo pendente %s
+Conta oficial
+Dispositivo %s
+Dispositivo diferente
+Sem dispositivo vinculado
+Convidar jogador online (clique num nome)
+Convidar %s para compartilhar meu baú do End
+Nenhum outro jogador online
+Itens bloqueados
+Itens bloqueados · %s
+Itens bloqueados não podem ser retirados nem colocados
+%s bloqueado(s) (clique num ícone para desbloquear)
+Nenhum item bloqueado ainda
+Inventário
+Baú
+Reler o conteúdo do baú
+Clique num item do inventário para bloquear
+Clique num item do baú para bloquear
+As mudanças valem na hora e são sincronizadas
+%s (clique para bloquear)
+%s (clique para desbloquear)
+Configurações
+Avisos no chat e permissões · salvo no mundo
+Clique numa linha para alternar; vale na hora e grava no json
+Fechar
+Chave de identidade
+Onde fica o arquivo de identidade deste PC e como fazer backup
+Sim
+Não
+Dono · aviso ao retirar
+Avisar no chat quando alguém retirar do meu baú
+Dono · aviso ao colocar
+Avisar no chat quando alguém colocar no meu baú
+Visitante · aviso ao retirar
+Avisar também quando eu retirar do baú de outra pessoa
+Visitante · aviso ao colocar
+Avisar também quando eu colocar no baú de outra pessoa
+Moldura vermelha de itens bloqueados
+Mostrar um aviso vermelho no topo ao tocar num item bloqueado
+Permitir que visitantes coloquem
+Se desligado, os jogadores compartilhados só podem retirar
+Chave de identidade
+Arquivo
+Código curto da chave
+Credencial enviada
+= chave + impressão do equipamento (%s)
+Conta
+Várias contas no mesmo PC têm credenciais diferentes
+· O arquivo é relido a cada login; salve e vale no próximo login
+· O valor é calculado com «chave + impressão + conta», então uma cópia em outro PC gera outro valor
+· Faça backup deste arquivo para recuperar após trocar de PC; apagá-lo equivale a um dispositivo novo e exige aprovação do dono
+· Nunca envie o secret que está nele: é a identidade do seu dispositivo
+Reler
+Não precisa reiniciar o jogo após editar o json
+Arquivo relido e credencial enviada ao servidor
+Copiar caminho
+Copiar o caminho do arquivo para o seu backup
+Caminho copiado para a área de transferência
+Abrir pasta
+Pasta de configuração aberta
+Voltar às configurações
+§a[Aprovar]
+Se for ele, vincular a este novo dispositivo
+§c[Não aprovar]
+Se não for ele, retirar o acesso
+§a[Aceitar]
+Aceitar este compartilhamento
+§c[Recusar]
+Recusar este compartilhamento
+§a[Confirmar importação]
+Mover para o baú compartilhado e esvaziar o baú normal (com backup antes)
+§7[Cancelar]
+Não fazer nada
+§e[EnderLink] §f%s §e pede para vincular o acesso ao novo dispositivo §f%s§e (trocou de PC ou alguém usando esse nome)
+§e[EnderLink] §f%s
+§7Baú normal: §f%s §7espaço(s) · Compartilhado: §f%s
+§a[EnderLink] §f%s
+§c[EnderLink] §f%s
+§e[EnderLink] §f%s §e quer compartilhar um baú do End com você
+    §8Também /enderlink accept %s
+§c[EnderLink] Não encontrei o baú do End dessa pessoa
+§c[EnderLink] Você não tem acesso a esse baú do End
+§c[EnderLink] Não é possível abrir: §f%s §7(um pedido de troca de dispositivo foi enviado; funciona após o dono aprovar)
+§c[EnderLink] §f%s §c tentou abrir seu baú, mas as credenciais do dispositivo não conferem; bloqueado. O novo dispositivo é §f%s§c. Se for ele, clique em «Aprovar» em Compartilhamentos ou use §f/enderlink trust %s
+Baú do End · Compartilhado
+Baú do End de %s
+§c[EnderLink] Esse jogador está offline; convide quando ele entrar
+§c[EnderLink] Você não pode convidar a si mesmo
+§e[EnderLink] Você já compartilha com %s
+§a[EnderLink] Convite enviado para %s
+§a[EnderLink] Acesso de %s retirado
+§c[EnderLink] %s retirou o baú que compartilhava com você
+§c[EnderLink] Você não compartilha com esse jogador
+§c[EnderLink] §f%s §c está offline e não há pedido de troca de dispositivo. Aprove em Compartilhamentos quando ele entrar
+§7[EnderLink] Em servidores oficiais o UUID da Mojang identifica, sem vínculo de dispositivo
+§c[EnderLink] O cliente dele não enviou credencial de dispositivo (talvez sem o mod); não é possível vincular
+§a[EnderLink] O acesso de §f%s §a foi vinculado ao dispositivo %s; já pode abrir
+§a[EnderLink] %s aprovou este dispositivo; agora você pode abrir o baú dele
+§a[EnderLink] Você devolveu o acesso ao baú do End de %s
+§e[EnderLink] %s devolveu o baú que você compartilhava
+§c[EnderLink] Este acesso está vinculado a outro dispositivo e não pode ser aceito direto (proteção contra uso indevido). Peça ao dono para clicar em «Revincular» em Compartilhamentos ou usar §f/enderlink trust %s
+§c[EnderLink] A credencial de §f%s §c não confere com o registro; aceite bloqueado (possível uso indevido). Se for ele, use §f/enderlink trust %s
+§a[EnderLink] Acesso de %s aceito
+§a[EnderLink] %s aceitou seu acesso
+§7[EnderLink] Acesso de %s recusado
+§7[EnderLink] %s recusou seu acesso
+§7[EnderLink] §f%s §7 retirou §f%s §7x%s §7 do baú de §f%s
+§7[EnderLink] §f%s §7 colocou §f%s §7x%s §7 no baú de §f%s
+§7[EnderLink] §cVocê não compartilha com o jogador §f%s
+§7[EnderLink] §cVocê ainda não tem dados de baú
+§7[EnderLink] §f%s §7bloqueado: §f%s
+Nenhum
+§e[EnderLink] §7Disponível: §f%s §7Pendente: §f%s
+§a[EnderLink] Configuração relida
+§e[EnderLink] §7Identificação: §f%s
+UUID da conta oficial (sem vínculo de dispositivo)
+UUID offline + credencial de dispositivo
+§7Número deste dispositivo §f%s §7(salvo em config/enderlink-identity.json; muda se trocar de PC ou apagar o arquivo)
+§7Seu UUID §f%s
+§c[EnderLink] Atenção: §f%s §c entrou com outra credencial de dispositivo (trocou de PC ou alguém com esse nome). A abertura foi bloqueada e o novo dispositivo §f%s§c registrado. Se for ele: «Aprovar» em Compartilhamentos ou §f/enderlink trust %s
+Este comando é apenas para jogadores
+Você não tem acesso ao baú de %s
+O id do item deve ser namespace:caminho, por exemplo minecraft:diamond
+Não há convite pendente de %s
+§e/enderlink open <dono> §7— abrir o baú de outra pessoa
+§e/enderlink accept|reject <dono> §7— aceitar ou recusar um convite
+§e/enderlink leave <dono> §7— devolver o acesso
+§e/enderlink list §7— ver baús disponíveis e convites
+§e/enderlink invite <jogador> §7— convidar para compartilhar
+§e/enderlink revoke <jogador> §7— retirar o acesso
+§e/enderlink ban <jogador> [id] §7— ver ou alternar bloqueios
+§e/enderlink unban <jogador> <id> §7— desbloquear um item
+§e/enderlink manage §7— abrir a tela de compartilhamentos
+§e/enderlink config §7— abrir as configurações
+§e/enderlink import §7— mover o baú normal para o compartilhado (prévia)
+§e/enderlink import confirm §7— confirmar a importação e esvaziar o normal
+§e/enderlink trust <jogador> §7— aprovar troca de dispositivo (sem precisar estar online juntos)
+§e/enderlink id §7— ver o número deste dispositivo (para conferir)
+§e/enderlink reload §7— reler o arquivo de configuração
+O baú do End normal está vazio, não há nada para mover
+O baú compartilhado não comporta estes %s item(ns) (faltam %s). Esvazie antes. Por segurança nada foi movido.
+O baú normal tem %s item(ns); todos cabem no compartilhado
+Falha no backup dos dados normais; importação cancelada (nada foi alterado no baú normal)
+Falha ao salvar o baú compartilhado; revertido (nada foi alterado no baú normal); veja o log do servidor
+%s item(ns) importados; o baú normal ficou vazio (backup: %s)
+A credencial deste login não confere com o registro do compartilhamento
+Sua credencial de dispositivo não foi recebida; confirme que os dois têm o EnderLink
+A credencial deste dispositivo não confere com o registro

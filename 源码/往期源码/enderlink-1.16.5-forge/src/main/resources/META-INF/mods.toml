@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="enderlink"
+version="1.0.0"
+displayName="EnderLink"
+authors="AL"
+logoFile="logo.png"
+description="Shared ender chest for a small group. 27 shared slots, invites, per-player and per-item blocklists, master console, one-click import from the vanilla ender chest, identity binding and full localization. Every rule is enforced on the server."
+
+[[dependencies.enderlink]]
+modId="forge"
+mandatory=true
+versionRange="[36,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.enderlink]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.16.5,1.17)"
+ordering="NONE"
+side="BOTH"

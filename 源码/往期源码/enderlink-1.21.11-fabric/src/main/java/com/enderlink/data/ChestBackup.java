@@ -1,0 +1,294 @@
+package com.enderlink.data;
+
+import java.io.File;
+import java.io.FileWriter;
+import java.nio.file.Path;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.List;
+
+import com.enderlink.EnderLink;
+
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtElement;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.NbtList;
+import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.util.WorldSavePath;
+
+/**
+ * 导入/还原用的箱子快照。
+ * <p>三条硬规则：写盘后必须回读校验；每条记录必须带物品 id；一个快照只能还原一次。</p>
+ */
+public final class ChestBackup {
+
+    /** 快照格式版本。 */
+    public static final int VERSION = 1;
+
+    /** 每个玩家保留的备份份数。 */
+    public static final int KEEP = 8;
+
+    private ChestBackup() {
+    }
+
+    public static File dir(ServerPlayerEntity p) {
+        File d = p.getEntityWorld().getServer().getSavePath(WorldSavePath.ROOT).resolve("enderlink-backups").toFile();
+        if (!d.exists()) {
+            d.mkdirs();
+        }
+        return d;
+    }
+
+    // ------------------------------------------------------------ 读写
+
+    /** 把格位数组写成 NBT 列表，只记录非空格，并带上 slot。 */
+    public static NbtList itemsOf(ItemStack[] slots, RegistryWrapper.WrapperLookup lookup) {
+        ElNbt.bind(lookup);
+        NbtList list = new NbtList();
+        for (int i = 0; i < slots.length; i++) {
+            if (slots[i] == null || slots[i].isEmpty()) {
+                continue;
+            }
+            NbtCompound it = ElNbt.encode(slots[i]);
+            if (it.isEmpty() || !it.contains("id")) {
+                continue;
+            }
+            it.putByte("slot", (byte) i);
+            list.add(it);
+        }
+        return list;
+    }
+
+    /** 从 NBT 列表还原成格位数组，越界条目丢弃。 */
+    public static ItemStack[] readItems(NbtCompound tag, String key, RegistryWrapper.WrapperLookup lookup, int size) {
+        ElNbt.bind(lookup);
+        ItemStack[] out = new ItemStack[size];
+        Arrays.fill(out, ItemStack.EMPTY);
+        NbtList list = tag.getListOrEmpty(key);
+        for (int i = 0; i < list.size(); i++) {
+            NbtCompound it = list.getCompoundOrEmpty(i);
+            int slot = it.getByte("slot", (byte) 0) & 255;
+            if (slot >= 0 && slot < size) {
+                out[slot] = ElNbt.decode(it);
+            }
+        }
+        return out;
+    }
+
+    public static int total(NbtList list, RegistryWrapper.WrapperLookup lookup) {
+        ElNbt.bind(lookup);
+        int n = 0;
+        for (int i = 0; i < list.size(); i++) {
+            ItemStack s = ElNbt.decode(list.getCompoundOrEmpty(i));
+            if (!s.isEmpty()) {
+                n += s.getCount();
+            }
+        }
+        return n;
+    }
+
+    public static int countItems(NbtCompound tag, String key, RegistryWrapper.WrapperLookup lookup) {
+        return total(tag.getListOrEmpty(key), lookup);
+    }
+
+    /** 逐格严格比较：物品、组件、数量都一致。 */
+    public static boolean same(ItemStack[] a, ItemStack[] b) {
+        if (a == null || b == null || a.length != b.length) {
+            return false;
+        }
+        for (int i = 0; i < a.length; i++) {
+            ItemStack x = a[i] == null ? ItemStack.EMPTY : a[i];
+            ItemStack y = b[i] == null ? ItemStack.EMPTY : b[i];
+            if (x.isEmpty() != y.isEmpty()) {
+                return false;
+            }
+            if (!x.isEmpty() && (!ItemStack.areEqual(x, y) || x.getCount() != y.getCount())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** 写盘并回读校验；任何一步不对就删掉文件返回 null。 */
+    public static File write(ServerPlayerEntity p, NbtCompound tag) {
+        String who = p.getUuidAsString().substring(0, 8);
+        File f = writeTo(dir(p), who, tag);
+        if (f != null) {
+            prune(p, who);
+        }
+        return f;
+    }
+
+    /** 不依赖玩家对象的写盘（便于离线自检）。 */
+    public static File writeTo(File dir, String who, NbtCompound tag) {
+        try {
+            String reason = tag.getString("reason", "");
+            if (reason.isEmpty()) {
+                reason = "snap";
+            }
+            if (!dir.exists()) {
+                dir.mkdirs();
+            }
+            File f = new File(dir, reason + "-" + who + "-" + System.currentTimeMillis() + ".dat");
+            Path path = f.toPath();
+            NbtIo.write(tag, path);
+            if (!verify(f, tag)) {
+                f.delete();
+                EnderLink.LOG.warn("备份回读校验失败，已删除: " + f.getName());
+                return null;
+            }
+            return f;
+        } catch (Exception e) {
+            EnderLink.LOG.warn("备份写入失败: " + e);
+            return null;
+        }
+    }
+
+    /** 覆盖写同一个备份文件（用于补写 after），同样回读校验。 */
+    public static boolean rewrite(File f, NbtCompound tag) {
+        try {
+            NbtIo.write(tag, f.toPath());
+            return verify(f, tag);
+        } catch (Exception e) {
+            EnderLink.LOG.warn("备份补写失败: " + e);
+            return false;
+        }
+    }
+
+    /** 回读校验：条目数一致、每条都带 id。 */
+    public static boolean verify(File f, NbtCompound tag) {
+        try {
+            NbtCompound back = NbtIo.read(f.toPath());
+            if (back == null) {
+                return false;
+            }
+            for (String key : new String[]{"before", "after", "keep"}) {
+                if (!tag.contains(key)) {
+                    continue;
+                }
+                NbtList expect = tag.getListOrEmpty(key);
+                NbtList got = back.getListOrEmpty(key);
+                if (expect.size() != got.size()) {
+                    return false;
+                }
+                for (int i = 0; i < got.size(); i++) {
+                    if (!got.getCompoundOrEmpty(i).contains("id")) {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public static NbtCompound read(File f) {
+        try {
+            return NbtIo.read(f.toPath());
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** 该玩家的备份，按时间从新到旧。 */
+    public static List<File> list(ServerPlayerEntity p) {
+        List<File> out = new ArrayList<File>();
+        String who = p.getUuidAsString();
+        File[] files = dir(p).listFiles();
+        if (files == null) {
+            return out;
+        }
+        for (File f : files) {
+            if (!f.getName().endsWith(".dat") && !f.getName().endsWith(".used")) {
+                continue;
+            }
+            NbtCompound t = read(f);
+            if (t == null || !who.equals(t.getString("uuid", ""))) {
+                continue;
+            }
+            out.add(f);
+        }
+        out.sort((a, b) -> Long.compare(b.lastModified(), a.lastModified()));
+        return out;
+    }
+
+    /** 最近一份可还原的导入备份：带 after、未还原过。 */
+    public static File latestRestorable(ServerPlayerEntity p) {
+        for (File f : list(p)) {
+            if (!f.getName().endsWith(".dat")) {
+                continue;
+            }
+            NbtCompound t = read(f);
+            if (t == null || !"import".equals(t.getString("reason", ""))) {
+                continue;
+            }
+            if (!t.contains("after") || t.getBoolean("restored", false)) {
+                continue;
+            }
+            return f;
+        }
+        return null;
+    }
+
+    /** 标记已还原并改名，杜绝第二次还原。 */
+    public static void markUsed(File f, NbtCompound tag) {
+        try {
+            tag.putBoolean("restored", true);
+            tag.putLong("restoredAt", System.currentTimeMillis());
+            NbtIo.write(tag, f.toPath());
+            File used = new File(f.getParentFile(), f.getName().replace(".dat", ".used"));
+            if (used.exists()) {
+                used.delete();
+            }
+            if (!f.renameTo(used)) {
+                EnderLink.LOG.warn("备份改名失败: " + f.getName());
+            }
+        } catch (Exception e) {
+            EnderLink.LOG.warn("备份标记失败: " + e);
+        }
+    }
+
+    private static void prune(ServerPlayerEntity p, String who) {
+        List<File> all = list(p);
+        int n = 0;
+        for (File f : all) {
+            n++;
+            if (n <= KEEP) {
+                continue;
+            }
+            if (f.getName().endsWith(".used")) {
+                f.delete();
+            }
+        }
+    }
+
+    /** 审计流水，出问题能查。 */
+    public static void audit(ServerPlayerEntity p, String message) {
+        try (FileWriter w = new FileWriter(new File(dir(p), "audit.log"), true)) {
+            String ts = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date());
+            w.write("[" + ts + "] " + p.getName().getString() + " " + message + "\n");
+        } catch (Exception ignored) {
+        }
+    }
+
+    /** 退回物品：先塞背包，塞不下的掉在脚下。 */
+    public static void giveBack(ServerPlayerEntity p, ItemStack[] slots) {
+        if (slots == null) {
+            return;
+        }
+        for (ItemStack s : slots) {
+            if (s == null || s.isEmpty()) {
+                continue;
+            }
+            ItemStack copy = s.copy();
+            if (!p.getInventory().insertStack(copy)) {
+                p.dropItem(copy, false);
+            }
+        }
+    }
+}

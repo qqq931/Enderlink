@@ -1,0 +1,8 @@
+// 本地仓库优先（放好了 1.12.2 需要的 MCP srg 数据），再加国内镜像
+allprojects {
+    repositories {
+        maven { url 'file:///C:/Users/36948/mc-maven' }
+        maven { url 'https://bmclapi2.bangbang93.com/maven' }
+        maven { url 'https://libraries.minecraft.net' }
+    }
+}

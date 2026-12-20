@@ -1,0 +1,68 @@
+package com.enderlink;
+
+import com.enderlink.identity.Ids;
+import com.enderlink.identity.Machine;
+import com.enderlink.net.Net;
+
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+
+/** 服务端公共事件：登录同步、指令注册、机器指纹。 */
+public final class CommonEvents {
+
+    public CommonEvents() {
+        Machine.load();
+    }
+
+    @SubscribeEvent
+    public void onRegisterCommands(RegisterCommandsEvent event) {
+        ElCommand.register(event.getDispatcher());
+    }
+
+    @SubscribeEvent
+    public void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer)) {
+            return;
+        }
+        final ServerPlayer p = (ServerPlayer) event.getEntity();
+        p.server.execute(() -> {
+            String token = Machine.derive(p.getName().getString());
+            Ids.put(p.getUUID(), token, p.getName().getString());
+            CompoundTag tag = new CompoundTag();
+            tag.putString("token", token);
+            tag.putString("account", p.getName().getString());
+            Net.send(p, 6, tag);
+            SharedChests.syncTo(p);
+            if (Config.bool("notifyJoin")) {
+                p.sendSystemMessage(Lang.tip("el.msg.hello", p.getName().getString()));
+                p.sendSystemMessage(Lang.tip("el.msg.howto", p.getName().getString()));
+            }
+        });
+    }
+
+    /** 右键末影箱 = 打开自己的共享箱（服务端接管，原版末影箱界面不出现）。 */
+    @SubscribeEvent
+    public void onRightClickEnderChest(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getLevel().isClientSide()) {
+            return;
+        }
+        if (event.getLevel().getBlockState(event.getPos()).getBlock() != Blocks.ENDER_CHEST) {
+            return;
+        }
+        if (!(event.getEntity() instanceof ServerPlayer)) {
+            return;
+        }
+        event.setCanceled(true);
+        final ServerPlayer p = (ServerPlayer) event.getEntity();
+        p.server.execute(() -> SharedChests.openOwn(p));
+    }
+
+    private static java.util.UUID UUID_ZERO() {
+        return java.util.UUID.randomUUID();
+    }
+}

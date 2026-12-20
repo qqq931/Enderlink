@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "enderlink",
+	"version": "${version}",
+	"name": "EnderLink 末影共享",
+	"description": "共享末影箱：主人可指定玩家共享、逐人禁用物品，被共享者可接受/拒绝/退回。",
+	"authors": ["AL"],
+	"license": "MIT",
+	"icon": "assets/enderlink/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.enderlink.EnderLink"],
+		"client": ["com.enderlink.client.EnderLinkClient"]
+	},
+	"accessWidener": "enderlink.accesswidener",
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
