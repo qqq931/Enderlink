@@ -1,0 +1,106 @@
+name: 缺陷报告
+description: 报告崩溃、界面异常、物品丢失或联机不同步
+title: "[缺陷] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        填写前请确认：使用的是本仓库 **MOD/** 下的 jar，而不是自行编译的版本。
+        崩溃请附完整的 `crash-reports/crash-*.txt`，异常请附 `logs/latest.log`（可拖拽上传）。
+        存档相关的缺陷，请先确认已在**副本**上复现，不要拿原存档试。
+
+  - type: input
+    id: mc
+    attributes:
+      label: Minecraft 版本
+      placeholder: 例如 1.20.1
+    validations:
+      required: true
+
+  - type: dropdown
+    id: loader
+    attributes:
+      label: 加载器
+      options:
+        - Forge
+        - Fabric
+    validations:
+      required: true
+
+  - type: input
+    id: loader_ver
+    attributes:
+      label: 加载器版本
+      description: Forge 版本号，或 Fabric Loader 版本号
+      placeholder: 例如 47.4.0 或 0.16.14
+    validations:
+      required: true
+
+  - type: input
+    id: jar
+    attributes:
+      label: 使用的 EnderLink jar
+      description: MOD/ 目录下的完整文件名
+      placeholder: 例如 enderlink-1.20.1-forge-1.0.0.jar
+    validations:
+      required: true
+
+  - type: input
+    id: java
+    attributes:
+      label: Java 版本
+      placeholder: 例如 17.0.11
+    validations:
+      required: false
+
+  - type: textarea
+    id: others
+    attributes:
+      label: 其它已安装的模组
+      description: 逐个列出；只与 EnderLink 相关时可留空。涉及末影箱、容器界面、物品栏渲染的模组请务必写出
+      placeholder: |
+        fabric-api 0.92.6+1.20.1
+        jei 15.x
+        ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 现象
+      description: 发生了什么，与预期差在哪里
+      placeholder: 打开共享箱后格位空白，物品无法取出……
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 单人新建世界
+        2. 按 R 打开共享箱
+        3. ……
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志
+      description: 崩溃报告或 latest.log，直接粘贴或拖拽文件
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认项
+      options:
+        - label: 已在世界副本上复现，原存档未受影响
+          required: false
+        - label: 已确认服务器与客户端使用同一版本的 jar
+          required: false

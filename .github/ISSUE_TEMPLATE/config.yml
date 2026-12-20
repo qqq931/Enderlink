@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 版本列表与安装说明
+    url: https://qqq931.github.io/Enderlink/
+    about: 各 MC 版本对应的 jar、Fabric API 版本对照、已知限制
+  - name: 源码与构建方式
+    url: https://github.com/qqq931/Enderlink#readme
+    about: 自行编译请先读 README 的构建章节

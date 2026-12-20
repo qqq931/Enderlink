@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EnderLink — 共享末影箱</title>
-<meta name="description" content="EnderLink 把末影箱改成 27 格共享仓库：频道内同一批货，邀请加入，逐格禁取，成员权限备份收进总控制台。Forge 与 Fabric 双端，1.12.2 至 26.3 共 15 个构建，10 种语言，MIT。">
+<meta name="description" content="EnderLink 把末影箱改为 27 格共享容器：频道内同一批物品，邀请加入，按成员按格禁取，成员权限与快照集中于总控制台。Forge 与 Fabric 双端，1.12.2 至 26.3 共 9 个版本发布、15 个构建，10 种语言，MIT。当前为 1.0.0 测试版。">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap">
 <style>
@@ -28,8 +28,7 @@
   body{
     margin:0;background:var(--paper);color:var(--ink);
     font-family:var(--sans);font-size:15px;line-height:1.75;
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   }
   a{color:inherit;text-decoration:none}
   .shell{max-width:1140px;margin:0 auto;padding:0 var(--pad)}
@@ -47,34 +46,38 @@
   }
   .mark{
     width:14px;height:14px;flex:0 0 14px;border-radius:2px;
-    background:var(--accent);opacity:.85;
-    box-shadow:0 0 14px rgba(201,169,255,.5);
+    background:var(--accent);opacity:.85;box-shadow:0 0 14px rgba(201,169,255,.5);
   }
   .brand{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;font-weight:600}
   .top-nav{margin-left:auto;display:flex;gap:20px}
   .top-nav a{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;color:var(--dim);transition:color .16s}
   .top-nav a:hover{color:var(--ink)}
 
-  /* ══════ 首屏 ══════ */
-  .hero{
-    padding:clamp(56px,9vw,104px) 0 clamp(40px,6vw,64px);
-    border-bottom:1px solid var(--line);
+  /* ══════ 预发布提示 ══════ */
+  .notice{border-bottom:1px solid rgba(224,90,79,.22);background:rgba(224,90,79,.045)}
+  .notice-in{
+    max-width:1140px;margin:0 auto;padding:10px var(--pad);
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:11px;letter-spacing:.07em;color:#b8958f;
   }
+  .notice-in b{color:var(--warn);font-weight:600;letter-spacing:.1em}
+  .notice-in a{color:#d8b8b2;border-bottom:1px solid rgba(216,184,178,.3)}
+  .notice-in a:hover{border-color:#d8b8b2}
+
+  /* ══════ 首屏 ══════ */
+  .hero{padding:clamp(48px,8vw,92px) 0 clamp(38px,6vw,60px);border-bottom:1px solid var(--line)}
   .hero-grid{
     display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.9fr);
     gap:clamp(28px,5vw,64px);align-items:start;
   }
   .kicker{
     display:flex;align-items:center;gap:10px;color:var(--dim);
-    font-family:var(--mono);font-size:11px;letter-spacing:.14em;
-    margin-bottom:22px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;margin-bottom:22px;
   }
   .kicker::after{content:"";flex:1;height:1px;background:var(--line)}
   h1{
-    font-family:var(--serif);
-    font-size:clamp(36px,5vw,62px);
-    font-weight:600;line-height:1.16;letter-spacing:-.01em;
-    margin:0 0 22px;color:var(--ink);
+    font-family:var(--serif);font-size:clamp(34px,4.8vw,58px);
+    font-weight:600;line-height:1.18;letter-spacing:-.01em;margin:0 0 22px;
   }
   h1 span{display:block}
   h1 .thin{color:var(--dim);font-weight:400}
@@ -96,13 +99,11 @@
   .specimen{position:relative}
   .chest{
     display:grid;grid-template-columns:repeat(9,1fr);gap:4px;
-    padding:10px;background:var(--paper-2);
-    border:1px solid var(--line);
+    padding:10px;background:var(--paper-2);border:1px solid var(--line);
   }
   .cell{
     position:relative;aspect-ratio:1;border:1px solid var(--line-soft);
-    background:rgba(255,255,255,.018);
-    display:grid;place-items:center;
+    background:rgba(255,255,255,.018);display:grid;place-items:center;
   }
   .cell i{
     display:block;width:56%;height:56%;border-radius:1px;
@@ -110,9 +111,8 @@
   }
   .cell.locked{outline:1.5px solid var(--warn);outline-offset:-1.5px}
   .cell.locked::after{
-    content:"";position:absolute;top:3px;right:3px;
-    width:4px;height:4px;border-radius:50%;background:var(--warn);
-    box-shadow:0 0 6px rgba(224,90,79,.9);
+    content:"";position:absolute;top:3px;right:3px;width:4px;height:4px;
+    border-radius:50%;background:var(--warn);box-shadow:0 0 6px rgba(224,90,79,.9);
   }
   .spec-cap{
     margin-top:12px;display:flex;justify-content:space-between;gap:14px;
@@ -122,10 +122,7 @@
   .spec-cap .r::before{content:"";width:6px;height:6px;border:1.5px solid var(--warn);display:inline-block}
 
   /* ══════ 数字条 ══════ */
-  .facts{
-    display:grid;grid-template-columns:repeat(4,1fr);
-    border-bottom:1px solid var(--line);
-  }
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
   .fact{padding:24px 0;border-right:1px solid var(--line-soft)}
   .fact:last-child{border-right:none}
   .fact + .fact{padding-left:clamp(14px,3vw,32px)}
@@ -134,16 +131,10 @@
   .fact dd em{font-style:normal;font-size:.62em;color:var(--dim);font-weight:400;margin:0 4px}
 
   /* ══════ 区块通用 ══════ */
-  .block{padding:clamp(48px,7vw,84px) 0;border-bottom:1px solid var(--line)}
-  .block-head{display:flex;align-items:baseline;gap:18px;margin-bottom:34px}
-  .num{
-    font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--accent);
-    padding-top:4px;flex:0 0 auto;
-  }
-  .block-head h2{
-    font-family:var(--serif);font-size:clamp(21px,2.6vw,28px);font-weight:600;
-    margin:0;letter-spacing:-.005em;
-  }
+  .block{padding:clamp(46px,7vw,80px) 0;border-bottom:1px solid var(--line)}
+  .block-head{display:flex;align-items:baseline;gap:18px;margin-bottom:32px}
+  .num{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--accent);padding-top:4px;flex:0 0 auto}
+  .block-head h2{font-family:var(--serif);font-size:clamp(21px,2.6vw,28px);font-weight:600;margin:0}
   .block-head p{margin:0;color:var(--dim);font-size:13.5px;margin-left:auto;max-width:30em;text-align:right}
   @media(max-width:820px){ .block-head p{display:none} }
 
@@ -153,7 +144,7 @@
   .feat:nth-child(-n+2){border-top:1px solid var(--line)}
   .feat-h{display:flex;align-items:baseline;gap:11px;margin-bottom:5px}
   .feat-h .idx{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.06em}
-  .feat-h h3{margin:0;font-size:15px;font-weight:600;letter-spacing:-.005em}
+  .feat-h h3{margin:0;font-size:15px;font-weight:600}
   .feat p{margin:0 0 0 25px;font-size:13.6px;color:var(--dim);line-height:1.65}
 
   /* ══════ 下载表 ══════ */
@@ -184,9 +175,9 @@
   .tag-old{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--faint);margin-left:9px}
   .get{
     display:inline-flex;align-items:center;gap:7px;
-    font-family:var(--mono);font-size:11px;letter-spacing:.06em;
-    color:var(--dim);border-bottom:1px solid rgba(236,234,230,.16);
-    padding-bottom:1px;transition:color .16s,border-color .16s;
+    font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--dim);
+    border-bottom:1px solid rgba(236,234,230,.16);padding-bottom:1px;
+    transition:color .16s,border-color .16s;
   }
   .get:hover{color:var(--ink);border-color:var(--ink)}
   .tbl-foot{
@@ -198,23 +189,32 @@
   .tbl-foot p{margin:0 0 6px}
   .tbl-foot p:last-child{margin:0}
 
-  /* ══════ 上手 ══════ */
+  /* ══════ 安装 ══════ */
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
   .step{padding:26px clamp(14px,2.6vw,30px) 4px;border-left:1px solid var(--line)}
   .step:first-child{border-left:none;padding-left:0}
-  .step-n{
-    font-family:var(--serif);font-size:clamp(30px,4vw,44px);font-weight:400;
-    color:rgba(236,234,230,.16);line-height:1;margin-bottom:12px;
-  }
+  .step-n{font-family:var(--serif);font-size:clamp(30px,4vw,44px);font-weight:400;color:rgba(236,234,230,.16);line-height:1;margin-bottom:12px}
   .step h3{margin:0 0 7px;font-size:14.5px;font-weight:600}
   .step p{margin:0;font-size:13.4px;color:var(--dim);line-height:1.7}
-  kbd{
-    font-family:var(--mono);font-size:11.5px;padding:1px 6px;
-    border:1px solid var(--line);border-bottom-width:2px;color:var(--ink);
+  kbd{font-family:var(--mono);font-size:11.5px;padding:1px 6px;border:1px solid var(--line);border-bottom-width:2px;color:var(--ink)}
+  code{font-family:var(--mono);font-size:12.5px;color:#d9c4ff}
+
+  /* ══════ 限制 ══════ */
+  .limits{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,4vw,56px)}
+  .limit{display:flex;gap:12px;padding:17px 0;border-top:1px solid var(--line-soft)}
+  .limit:nth-child(-n+2){border-top:1px solid var(--line)}
+  .limit .n{font-family:var(--mono);font-size:10.5px;color:var(--warn);opacity:.8;padding-top:3px;flex:0 0 auto}
+  .limit p{margin:0;font-size:13.5px;color:var(--dim);line-height:1.68}
+  .limit b{color:var(--ink);font-weight:600}
+  .report{
+    margin-top:24px;padding:20px 22px;border:1px solid var(--line);
+    display:flex;gap:22px;align-items:center;flex-wrap:wrap;
   }
-  code{
-    font-family:var(--mono);font-size:12.5px;color:#d9c4ff;
-  }
+  .report-txt{flex:1;min-width:250px}
+  .report-txt h3{margin:0 0 5px;font-size:14.5px;font-weight:600}
+  .report-txt p{margin:0;font-size:13px;color:var(--dim);line-height:1.65}
+  .report-txt code{font-size:12px}
+  .report-acts{display:flex;gap:9px;flex-wrap:wrap}
 
   /* ══════ 页脚 ══════ */
   .foot{padding:34px 0 52px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:center}
@@ -238,6 +238,8 @@
     .steps{grid-template-columns:1fr;gap:0}
     .step{border-left:none;border-top:1px solid var(--line-soft);padding:22px 0 6px}
     .step:first-child{padding-top:0;border-top:none}
+    .limits{grid-template-columns:1fr}
+    .limit:nth-child(2){border-top:1px solid var(--line-soft)}
     .top-nav{display:none}
   }
 </style>
@@ -250,12 +252,24 @@
     <a class="brand" href="#top">ENDERLINK</a>
     <nav class="top-nav">
       <a href="#what">功能</a>
-      <a href="#get">下载</a>
-      <a href="#how">装法</a>
-      <a href="https://github.com/qqq931/Enderlink" target="_blank" rel="noopener">GITHUB ↗</a>
+      <a href="#get">构建</a>
+      <a href="#how">安装</a>
+      <a href="#limits">限制</a>
+      <a href="https://github.com/qqq931/Enderlink/issues/new?template=bug_report.yml" target="_blank" rel="noopener">报告问题 ↗</a>
     </nav>
   </div>
 </header>
+
+<div class="notice">
+  <div class="notice-in">
+    <b>PRE-RELEASE</b>
+    <span>全部构建为 1.0.0 测试版，未经过长时间多人服务器验证</span>
+    <span>·</span>
+    <span>安装前请整体备份世界目录</span>
+    <span>·</span>
+    <a href="#limits">已知限制与验证缺口</a>
+  </div>
+</div>
 
 <main id="top">
 
@@ -265,18 +279,19 @@
       <div class="hero-grid">
 
         <div>
-          <div class="kicker"><span>MINECRAFT MOD · FORGE / FABRIC</span></div>
+          <div class="kicker"><span>MINECRAFT MOD · FORGE / FABRIC · MIT</span></div>
           <h1>
-            <span>末影箱，</span>
-            <span class="thin">改成共享的。</span>
+            <span>一个频道，</span>
+            <span class="thin">一个末影箱。</span>
           </h1>
           <p class="intro">
-            27 格，频道内所有人看到的是<b>同一批东西</b>。加人靠邀请，禁取按格，成员和备份收在总控制台。
-            原版箱里的存货可以一键搬进来，每次改动留快照，误删能整体回滚。
+            EnderLink 把末影箱改为 27 格共享容器：<b>频道内成员看到的是同一批物品</b>。
+            加入需经邀请确认，禁取按成员按格设置，成员与快照集中在总控制台。
+            原版末影箱内的物品可整体导入，每次改动留存快照，误操作支持回滚，还原流程内置防刷校验。
           </p>
           <div class="acts">
-            <a class="btn btn-solid" id="quick" href="#get">下载最新版 <small>26.3 FABRIC</small></a>
-            <a class="btn btn-line" href="#get">全部 15 个构建 ↓</a>
+            <a class="btn btn-solid" id="quick" href="#get">下载最新构建 <small>26.3 FABRIC</small></a>
+            <a class="btn btn-line" href="#get">全部版本 ↓</a>
           </div>
         </div>
 
@@ -284,7 +299,7 @@
           <div class="chest" id="chest" aria-hidden="true"></div>
           <div class="spec-cap">
             <span>27 SLOTS · 3 × 9</span>
-            <span class="r">看得见，拿不走</span>
+            <span class="r">可见，不可取</span>
           </div>
         </div>
 
@@ -295,10 +310,10 @@
   <!-- ══════ 数字条 ══════ -->
   <div class="shell">
     <dl class="facts">
-      <div class="fact"><dt>构建</dt><dd>15 <em>个</em></dd></div>
+      <div class="fact"><dt>版本发布</dt><dd>9 <em>个</em></dd></div>
+      <div class="fact"><dt>构建总数</dt><dd>15 <em>个</em></dd></div>
       <div class="fact"><dt>版本跨度</dt><dd>1.12.2 <em>→</em> 26.3</dd></div>
       <div class="fact"><dt>界面语言</dt><dd>10 <em>种</em></dd></div>
-      <div class="fact"><dt>许可证</dt><dd>MIT</dd></div>
     </dl>
   </div>
 
@@ -307,33 +322,33 @@
     <div class="shell">
       <div class="block-head">
         <span class="num">01 / 功能</span>
-        <h2>具体改了哪些地方</h2>
-        <p>都是原版末影箱做不到的事</p>
+        <h2>功能构成</h2>
+        <p>六项能力，均为原版末影箱不具备</p>
       </div>
       <div class="features">
         <article class="feat" data-r>
-          <div class="feat-h"><span class="idx">01</span><h3>27 格全共享</h3></div>
-          <p>频道内共用一个箱子，放进去立刻对其他人可见，不必来回扔物品或用漏斗搬运。</p>
+          <div class="feat-h"><span class="idx">01</span><h3>27 格共享</h3></div>
+          <p>容器内 27 格由频道成员共同持有。任一成员放入的物品，其余成员即时可见。</p>
         </article>
         <article class="feat" data-r>
           <div class="feat-h"><span class="idx">02</span><h3>邀请制加入</h3></div>
-          <p>发起邀请后，对方在聊天栏点「接受」即可加入，也可用指令接受或拒绝。</p>
+          <p>成员扩容需发起邀请，被邀请方在聊天栏确认后加入；亦提供指令形式的接受与拒绝。</p>
         </article>
         <article class="feat" data-r>
-          <div class="feat-h"><span class="idx">03</span><h3>逐人逐格禁取</h3></div>
-          <p>锁定某个成员的某一格，他看得到但拿不走，格子上有红框，其他人的权限不受影响。</p>
+          <div class="feat-h"><span class="idx">03</span><h3>按成员按格禁取</h3></div>
+          <p>可对单个成员锁定单个格位。锁定后该成员可见而不可取，格位显示红框，其余成员权限不变。</p>
         </article>
         <article class="feat" data-r>
           <div class="feat-h"><span class="idx">04</span><h3>总控制台</h3></div>
-          <p>成员、权限、备份集中在一个界面里管理，不必背指令。</p>
+          <p>成员列表、格位权限、快照管理集中于单一界面，日常操作不依赖指令。</p>
         </article>
         <article class="feat" data-r>
-          <div class="feat-h"><span class="idx">05</span><h3>一键导入原版末影箱</h3></div>
-          <p>原版箱里的存货整体搬进来，不用一件件手动转移。</p>
+          <div class="feat-h"><span class="idx">05</span><h3>导入原版末影箱</h3></div>
+          <p>原版末影箱内的既有物品可整体迁入共享容器，无需逐格搬运。</p>
         </article>
         <article class="feat" data-r>
-          <div class="feat-h"><span class="idx">06</span><h3>备份与还原</h3></div>
-          <p>改动前后留快照，误操作可整体回滚；还原带防刷校验，堵住靠反复回滚复制物品的路子。</p>
+          <div class="feat-h"><span class="idx">06</span><h3>快照与还原</h3></div>
+          <p>变更前后留存快照，支持整体回滚。还原流程内置防刷校验，阻止通过反复回滚复制物品。</p>
         </article>
       </div>
     </div>
@@ -343,9 +358,9 @@
   <section class="block" id="get">
     <div class="shell">
       <div class="block-head">
-        <span class="num">02 / 下载</span>
-        <h2>按你的版本取</h2>
-        <p>Fabric 版另需装 Fabric API，版本对照在表格下方</p>
+        <span class="num">02 / 构建索引</span>
+        <h2>按 Minecraft 版本选取</h2>
+        <p>文件来自本仓库的版本发布页；Fabric 构建需另装 Fabric API</p>
       </div>
       <div class="tbl-wrap">
         <table>
@@ -363,34 +378,81 @@
       </div>
       <div class="tbl-foot" data-r>
         <p><b>Fabric API 对照</b>：1.16.5 <code>0.42.0+1.16</code> ／ 1.18.2 <code>0.77.0+1.18.2</code> ／ 1.20.1 <code>0.92.6+1.20.1</code> ／ 1.21.1 <code>0.115.6+1.21.1</code> ／ 1.21.11 <code>0.141.7+1.21.11</code> ／ 26.1 <code>0.155.5+26.1.2</code> ／ 26.3 <code>0.165.2+26.3</code></p>
-        <p>Java 一列是启动该版本需要的最低 JDK。Forge 与 Fabric 的 jar 不能互换，装错会直接报缺依赖。</p>
+        <p>Java 一列为运行该版本所需的最低 JDK。Forge 与 Fabric 构建不可互换，混用将因缺少依赖而拒绝加载。</p>
       </div>
     </div>
   </section>
 
-  <!-- ══════ 上手 ══════ -->
+  <!-- ══════ 安装 ══════ -->
   <section class="block" id="how">
     <div class="shell">
       <div class="block-head">
-        <span class="num">03 / 装法</span>
-        <h2>三步</h2>
-        <p>单人存档与服务器流程相同，两端版本必须一致</p>
+        <span class="num">03 / 安装</span>
+        <h2>安装步骤</h2>
+        <p>单人存档与服务端流程一致，两端构建须为同一文件</p>
       </div>
       <div class="steps">
         <div class="step" data-r>
           <div class="step-n">01</div>
-          <h3>装加载器</h3>
-          <p>Forge 版装对应 Forge，Fabric 版装 Fabric Loader；Fabric 还要把对应版本的 Fabric API 放进 <code>mods/</code>。</p>
+          <h3>安装加载器</h3>
+          <p>Forge 构建需先安装对应 Forge 版本。Fabric 构建需安装 Fabric Loader，并将对应版本的 Fabric API 放入 <code>mods/</code>。</p>
         </div>
         <div class="step" data-r>
           <div class="step-n">02</div>
-          <h3>丢进 mods</h3>
-          <p>把下好的 jar 放进 <code>mods/</code>。服务器端和客户端都要装，否则连不上。</p>
+          <h3>放置构建文件</h3>
+          <p>将 jar 放入 <code>mods/</code>。服务端与客户端均需安装，且为同一文件，否则连接时会被拒绝。</p>
         </div>
         <div class="step" data-r>
           <div class="step-n">03</div>
-          <h3>按 R 开箱</h3>
-          <p>进游戏后按 <kbd>R</kbd> 打开共享箱，键位可以在「控制」里改。</p>
+          <h3>进入界面</h3>
+          <p>默认按 <kbd>R</kbd> 打开共享箱。键位冲突时可在「选项 → 控制」中重新绑定。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ 限制 ══════ -->
+  <section class="block" id="limits">
+    <div class="shell">
+      <div class="block-head">
+        <span class="num">04 / 限制</span>
+        <h2>已知限制与验证缺口</h2>
+        <p>以下为当前实际状态，不作修饰</p>
+      </div>
+      <div class="limits">
+        <div class="limit" data-r>
+          <span class="n">01</span>
+          <p><b>全部为测试版。</b>15 个构建挂 1.0.0 版本号，未经过长时间、多人服务器场景的稳定性验证。</p>
+        </div>
+        <div class="limit" data-r>
+          <span class="n">02</span>
+          <p><b>26.1.2 Forge 尚无实机启动记录。</b>该构建已完成编译与打包，但未在真实客户端中运行验证。</p>
+        </div>
+        <div class="limit" data-r>
+          <span class="n">03</span>
+          <p><b>26.x 三个构建的快照还原链路未完整实机验证。</b>共享、权限、界面已测，备份与还原仅在部分环节验证。</p>
+        </div>
+        <div class="limit" data-r>
+          <span class="n">04</span>
+          <p><b>与同类模组存在冲突可能。</b>改动末影箱、容器界面或物品栏渲染的模组可能与本模组冲突，混装前建议在副本中测试。</p>
+        </div>
+        <div class="limit" data-r>
+          <span class="n">05</span>
+          <p><b>存档风险由使用者承担。</b>涉及共享容器的操作会写入世界数据，安装与升级前请备份 <code>saves/</code> 或服务端 <code>world/</code>。</p>
+        </div>
+        <div class="limit" data-r>
+          <span class="n">06</span>
+          <p><b>服务端与客户端须同版本。</b>文件名不一致将导致连接失败或界面不可用。</p>
+        </div>
+      </div>
+      <div class="report" data-r>
+        <div class="report-txt">
+          <h3>缺陷报告</h3>
+          <p>崩溃附 <code>crash-reports/</code> 中的报告，异常附 <code>logs/latest.log</code>，并注明 MC 版本、加载器版本与所用 jar 文件名。存档相关问题请在副本上复现后再提交。</p>
+        </div>
+        <div class="report-acts">
+          <a class="btn btn-solid" href="https://github.com/qqq931/Enderlink/issues/new?template=bug_report.yml" target="_blank" rel="noopener">提交缺陷 ↗</a>
+          <a class="btn btn-line" href="https://github.com/qqq931/Enderlink/issues" target="_blank" rel="noopener">全部议题 ↗</a>
         </div>
       </div>
     </div>
@@ -399,8 +461,8 @@
 </main>
 
 <footer class="shell foot">
-  <span class="mono">ENDERLINK · MIT · © 2026 AL</span>
-  <span class="mono">源码与反馈：<a href="https://github.com/qqq931/Enderlink" target="_blank" rel="noopener">QQQ931/ENDERLINK</a></span>
+  <span class="mono">ENDERLINK · MIT · © 2026 AL · PRE-RELEASE</span>
+  <span class="mono"><a href="https://github.com/qqq931/Enderlink/releases" target="_blank" rel="noopener">RELEASES</a> · <a href="https://github.com/qqq931/Enderlink" target="_blank" rel="noopener">SOURCE</a></span>
 </footer>
 
 <script>
@@ -423,25 +485,25 @@
   }
 })();
 
-/* ══════ 下载数据（体积为仓库内实际字节） ══════ */
-var RAW = 'https://raw.githubusercontent.com/qqq931/Enderlink/main/MOD/';
+/* ══════ 构建数据：体积为仓库内实际字节，链接指向版本发布页资产 ══════ */
+var REL = 'https://github.com/qqq931/Enderlink/releases/download/';
 
 var builds = [
-  { mc:'26.3',    java:'25', loader:'Fabric', file:'enderlink-26.3-fabric-1.0.0.jar',           size:'128 KB', tag:'最新', kind:'new' },
-  { mc:'26.1.2',  java:'25', loader:'Forge',  file:'enderlink-26.1.2-forge-1.0.0.jar',           size:'174 KB', tag:'当前维护', kind:'new' },
-  { mc:'26.1',    java:'25', loader:'Fabric', file:'enderlink-26.1-fabric-1.0.0.jar',            size:'128 KB' },
-  { mc:'26.1',    java:'25', loader:'Forge',  file:'enderlink-26.1-forge-1.0.0.jar',             size:'174 KB' },
-  { mc:'1.21.11', java:'21', loader:'Fabric', file:'enderlink-1.21.11-fabric-1.0.0.jar',         size:'138 KB' },
-  { mc:'1.21.11', java:'21', loader:'Fabric', file:'enderlink-1.21.11-fabric-旧架构-1.0.0.jar',  size:'169 KB', tag:'首版实现', kind:'old' },
-  { mc:'1.21.1',  java:'21', loader:'Fabric', file:'enderlink-1.21.1-fabric-1.0.0.jar',          size:'134 KB' },
-  { mc:'1.21.1',  java:'21', loader:'Forge',  file:'enderlink-1.21.1-forge-1.0.0.jar',           size:'182 KB' },
-  { mc:'1.20.1',  java:'17', loader:'Fabric', file:'enderlink-1.20.1-fabric-1.0.0.jar',          size:'119 KB' },
-  { mc:'1.20.1',  java:'17', loader:'Forge',  file:'enderlink-1.20.1-forge-1.0.0.jar',           size:'169 KB' },
-  { mc:'1.18.2',  java:'17', loader:'Fabric', file:'enderlink-1.18.2-fabric-1.0.0.jar',          size:'120 KB' },
-  { mc:'1.18.2',  java:'17', loader:'Forge',  file:'enderlink-1.18.2-forge-1.0.0.jar',           size:'168 KB' },
-  { mc:'1.16.5',  java:'8',  loader:'Fabric', file:'enderlink-1.16.5-fabric-1.0.0.jar',          size:'119 KB' },
-  { mc:'1.16.5',  java:'8',  loader:'Forge',  file:'enderlink-1.16.5-forge-1.0.0.jar',           size:'168 KB' },
-  { mc:'1.12.2',  java:'8',  loader:'Forge',  file:'enderlink-1.12.2-forge-1.0.0.jar',           size:'148 KB' }
+  { mc:'26.3',    java:'25', loader:'Fabric', tag:'mc26.3',   file:'enderlink-26.3-fabric-1.0.0.jar',           size:'128 KB', mark:'最新', kind:'new' },
+  { mc:'26.1.2',  java:'25', loader:'Forge',  tag:'mc26.1.2', file:'enderlink-26.1.2-forge-1.0.0.jar',          size:'174 KB', mark:'当前维护', kind:'new' },
+  { mc:'26.1',    java:'25', loader:'Fabric', tag:'mc26.1',   file:'enderlink-26.1-fabric-1.0.0.jar',           size:'128 KB' },
+  { mc:'26.1',    java:'25', loader:'Forge',  tag:'mc26.1',   file:'enderlink-26.1-forge-1.0.0.jar',            size:'174 KB' },
+  { mc:'1.21.11', java:'21', loader:'Fabric', tag:'mc1.21.11',file:'enderlink-1.21.11-fabric-1.0.0.jar',        size:'138 KB' },
+  { mc:'1.21.11', java:'21', loader:'Fabric', tag:'mc1.21.11',file:'enderlink-1.21.11-fabric-legacy-1.0.0.jar', size:'169 KB', mark:'旧架构，仅作对照', kind:'old' },
+  { mc:'1.21.1',  java:'21', loader:'Fabric', tag:'mc1.21.1', file:'enderlink-1.21.1-fabric-1.0.0.jar',         size:'134 KB' },
+  { mc:'1.21.1',  java:'21', loader:'Forge',  tag:'mc1.21.1', file:'enderlink-1.21.1-forge-1.0.0.jar',          size:'182 KB' },
+  { mc:'1.20.1',  java:'17', loader:'Fabric', tag:'mc1.20.1', file:'enderlink-1.20.1-fabric-1.0.0.jar',         size:'119 KB' },
+  { mc:'1.20.1',  java:'17', loader:'Forge',  tag:'mc1.20.1', file:'enderlink-1.20.1-forge-1.0.0.jar',          size:'169 KB' },
+  { mc:'1.18.2',  java:'17', loader:'Fabric', tag:'mc1.18.2', file:'enderlink-1.18.2-fabric-1.0.0.jar',         size:'120 KB' },
+  { mc:'1.18.2',  java:'17', loader:'Forge',  tag:'mc1.18.2', file:'enderlink-1.18.2-forge-1.0.0.jar',          size:'168 KB' },
+  { mc:'1.16.5',  java:'8',  loader:'Fabric', tag:'mc1.16.5', file:'enderlink-1.16.5-fabric-1.0.0.jar',         size:'119 KB' },
+  { mc:'1.16.5',  java:'8',  loader:'Forge',  tag:'mc1.16.5', file:'enderlink-1.16.5-forge-1.0.0.jar',          size:'168 KB' },
+  { mc:'1.12.2',  java:'8',  loader:'Forge',  tag:'mc1.12.2', file:'enderlink-1.12.2-forge-1.0.0.jar',          size:'148 KB' }
 ];
 
 /* 按 MC 版本分组，首行 rowspan */
@@ -471,10 +533,10 @@ order.forEach(function (mc) {
     sp.className = 'ldr' + (b.loader === 'Fabric' ? ' f' : '');
     sp.textContent = b.loader;
     tdLd.appendChild(sp);
-    if (b.tag) {
+    if (b.mark) {
       var tg = document.createElement('span');
       tg.className = b.kind === 'old' ? 'tag-old' : 'tag-new';
-      tg.textContent = b.tag;
+      tg.textContent = b.mark;
       tdLd.appendChild(tg);
     }
     tr.appendChild(tdLd);
@@ -493,7 +555,7 @@ order.forEach(function (mc) {
     tdGet.className = 'r';
     var a = document.createElement('a');
     a.className = 'get';
-    a.href = RAW + encodeURIComponent(b.file);
+    a.href = REL + b.tag + '/' + encodeURIComponent(b.file);
     a.setAttribute('download', '');
     a.innerHTML = '<span>下载</span><span aria-hidden="true">↓</span>';
     tdGet.appendChild(a);
@@ -503,8 +565,8 @@ order.forEach(function (mc) {
   });
 });
 
-/* 首屏按钮直连最新 jar */
-document.getElementById('quick').href = RAW + encodeURIComponent(builds[0].file);
+/* 首屏按钮直连最新构建 */
+document.getElementById('quick').href = REL + builds[0].tag + '/' + encodeURIComponent(builds[0].file);
 
 /* ══════ 入场 ══════ */
 var io = new IntersectionObserver(function (es) {
